@@ -10,11 +10,69 @@
     }
   });
 
-  document.addEventListener("pjax:send", function () {
+  var MIN_VISIBLE_MS = 520;
+  var shownAt = 0;
+  var hideTimer = null;
+  var bodyWatcher = null;
+  var initialPending = document.readyState !== "complete";
+  var pjaxPending = false;
+
+  function show() {
+    if (!shownAt) shownAt = performance.now();
+    if (hideTimer) {
+      clearTimeout(hideTimer);
+      hideTimer = null;
+    }
     topbar.show();
+  }
+
+  function hide() {
+    if (!shownAt) return;
+    var remaining = Math.max(0, MIN_VISIBLE_MS - (performance.now() - shownAt));
+    if (hideTimer) clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () {
+      hideTimer = null;
+      shownAt = 0;
+      topbar.hide();
+    }, remaining);
+  }
+
+  // 首次进入页面时从解析出 body 就开始显示，整页资源加载完后收起。
+  function stopWatchingBody() {
+    if (bodyWatcher) {
+      clearInterval(bodyWatcher);
+      bodyWatcher = null;
+    }
+  }
+
+  function showInitial() {
+    if (!initialPending) {
+      stopWatchingBody();
+      return;
+    }
+    if (!document.body) return;
+    stopWatchingBody();
+    show();
+  }
+
+  if (document.body) showInitial();
+  else bodyWatcher = setInterval(showInitial, 16);
+
+  window.addEventListener("load", function () {
+    var fallbackNeeded = initialPending && !shownAt && !pjaxPending;
+    initialPending = false;
+    stopWatchingBody();
+    if (fallbackNeeded) show();
+    if (!pjaxPending) hide();
+  }, { once: true });
+
+  document.addEventListener("pjax:send", function () {
+    pjaxPending = true;
+    show();
   });
 
   document.addEventListener("pjax:complete", function () {
-    topbar.hide();
+    pjaxPending = false;
+    if (!initialPending) hide();
   });
 })();

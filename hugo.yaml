@@ -142,7 +142,7 @@ params:
         - '<script defer src="/js/music-playlist.js?v=1"></script>'
       head:
         - '<script src="/js/topbar.min.js"></script>'
-        - '<script src="/js/topbar-init.js"></script>'
+        - '<script src="/js/topbar-init.js?v=2"></script>'
         - '<script defer src="/js/welcome.js"></script>'
         - '<script defer src="/js/cookie-notice.js"></script>'
         - '<script defer src="/js/particles.min.js"></script>'
