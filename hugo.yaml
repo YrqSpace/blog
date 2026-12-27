@@ -137,6 +137,8 @@ params:
       use: tink
       commentBarrage: false
     extends:
+      body:
+        - '<script defer src="/js/music-playlist.js?v=1"></script>'
       head:
         - '<script src="/js/topbar.min.js"></script>'
         - '<script src="/js/topbar-init.js"></script>'

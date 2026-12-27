@@ -838,3 +838,378 @@
 #post-comment.tink-post-comment .tk-comments {
   margin-top: 0;
 }
+
+/* ============================================================
+   Global music capsule: playlist popover
+   ============================================================ */
+#nav-music.stretch #nav-music-hoverTips,
+#nav-music.collapsing #nav-music-hoverTips {
+  width: 226px;
+  padding-right: 16px;
+  gap: 2px;
+}
+
+#nav-music #nav-music-hoverTips .music-list-toggle {
+  display: none;
+}
+
+#nav-music:not(.playing):is(:hover, :focus-within) #music-list-toggle,
+#nav-music.playing:is(:hover, :focus-within) #music-list-toggle {
+  display: flex;
+}
+
+#nav-music.collapsing:is(:hover, :focus-within) #music-list-toggle {
+  display: flex;
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+#nav-music .music-playlist {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 12px);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 40px));
+  max-height: min(520px, calc(100vh - 110px));
+  max-height: min(520px, calc(100dvh - 110px));
+  overflow: hidden;
+  color: var(--efu-fontcolor);
+  background: var(--efu-card-bg, #fff);
+  background: color-mix(in srgb, var(--efu-card-bg, #fff) 96%, transparent);
+  border: 1px solid color-mix(in srgb, var(--efu-fontcolor) 14%, transparent);
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.22), var(--efu-shadow-border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  cursor: default;
+  transform-origin: left bottom;
+  animation: musicPlaylistIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#nav-music .music-playlist[hidden] {
+  display: none;
+}
+
+#nav-music .music-playlist * {
+  box-sizing: border-box;
+}
+
+#nav-music .music-playlist-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 12px 12px 17px;
+  border-bottom: 1px solid color-mix(in srgb, var(--efu-fontcolor) 10%, transparent);
+}
+
+#nav-music .music-playlist-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-right: auto;
+  color: var(--efu-fontcolor);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+#nav-music .music-playlist-heading i {
+  color: var(--efu-main);
+  font-size: 13px;
+}
+
+#nav-music .music-playlist-count {
+  padding: 2px 8px;
+  color: var(--efu-secondtext);
+  background: var(--efu-secondbg);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#nav-music .music-playlist-count:empty {
+  display: none;
+}
+
+#nav-music .music-playlist-close {
+  display: inline-flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--efu-secondtext);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+#nav-music .music-playlist-close:hover {
+  color: var(--efu-fontcolor);
+  background: var(--efu-secondbg);
+}
+
+#nav-music .music-playlist-close:active {
+  transform: scale(0.9);
+}
+
+#nav-music .music-playlist-close:focus-visible {
+  outline: 2px solid var(--efu-main);
+  outline-offset: 1px;
+}
+
+#nav-music .music-playlist-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--efu-fontcolor) 24%, transparent) transparent;
+}
+
+#nav-music .music-playlist-body:focus-visible {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--efu-main) 55%, transparent);
+}
+
+#nav-music .music-playlist-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+#nav-music .music-playlist-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#nav-music .music-playlist-body::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--efu-fontcolor) 24%, transparent);
+  border-radius: 999px;
+}
+
+#nav-music .music-playlist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#nav-music .music-playlist-items:empty {
+  display: none;
+}
+
+#nav-music .music-playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  color: var(--efu-fontcolor);
+  background: transparent;
+  border: 0;
+  border-radius: 11px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+#nav-music .music-playlist-item:hover {
+  background: color-mix(in srgb, var(--efu-main) 8%, transparent);
+}
+
+#nav-music .music-playlist-item:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--efu-main) 8%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--efu-main) 65%, transparent);
+}
+
+#nav-music .music-playlist-item.is-active {
+  background: color-mix(in srgb, var(--efu-main) 12%, transparent);
+}
+
+#nav-music .music-playlist-number {
+  flex: 0 0 24px;
+  color: var(--efu-secondtext);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#nav-music .music-playlist-item.is-active .music-playlist-number {
+  color: var(--efu-main);
+  font-weight: 700;
+}
+
+#nav-music .music-playlist-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+#nav-music .music-playlist-name {
+  overflow: hidden;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#nav-music .music-playlist-item.is-active .music-playlist-name {
+  color: var(--efu-main);
+  font-weight: 600;
+}
+
+#nav-music .music-playlist-artist {
+  overflow: hidden;
+  color: var(--efu-secondtext);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#nav-music .music-playlist-bars {
+  display: none;
+  flex: 0 0 16px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  width: 16px;
+  height: 14px;
+}
+
+#nav-music .music-playlist-item.is-active .music-playlist-bars {
+  display: flex;
+}
+
+#nav-music .music-playlist-bars i {
+  display: block;
+  width: 2px;
+  background: var(--efu-main);
+  border-radius: 2px;
+  transform-origin: center bottom;
+}
+
+#nav-music .music-playlist-bars i:nth-child(1) {
+  height: 45%;
+}
+
+#nav-music .music-playlist-bars i:nth-child(2) {
+  height: 100%;
+}
+
+#nav-music .music-playlist-bars i:nth-child(3) {
+  height: 65%;
+}
+
+#nav-music.playing .music-playlist-item.is-active .music-playlist-bars i {
+  animation: musicPlaylistBar 0.8s ease-in-out infinite alternate;
+}
+
+#nav-music.playing .music-playlist-item.is-active .music-playlist-bars i:nth-child(2) {
+  animation-delay: -0.55s;
+}
+
+#nav-music.playing .music-playlist-item.is-active .music-playlist-bars i:nth-child(3) {
+  animation-delay: -0.25s;
+}
+
+#nav-music .music-playlist-empty {
+  padding: 34px 16px 38px;
+  color: var(--efu-secondtext);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+#nav-music .music-playlist-empty[hidden] {
+  display: none;
+}
+
+@keyframes musicPlaylistIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes musicPlaylistBar {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (hover: none) {
+  #nav-music.playing #music-list-toggle {
+    display: flex;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  #nav-music.stretch #nav-music-hoverTips,
+  #nav-music.collapsing #nav-music-hoverTips {
+    width: 218px;
+    padding-right: 12px;
+  }
+
+  #nav-music .music-playlist {
+    border-radius: 16px;
+  }
+
+  #nav-music .music-playlist-header {
+    padding: 14px 10px 11px 15px;
+  }
+
+  #nav-music .music-playlist-body {
+    padding: 6px;
+  }
+
+  #nav-music .music-playlist-item {
+    gap: 8px;
+    padding: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nav-music .music-playlist {
+    animation: none;
+  }
+
+  #nav-music .music-playlist-close,
+  #nav-music .music-playlist-item {
+    transition: none;
+  }
+
+  #nav-music.playing .music-playlist-item.is-active .music-playlist-bars i {
+    animation: none;
+  }
+}

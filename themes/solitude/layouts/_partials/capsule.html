@@ -8,6 +8,18 @@
     <button class="music-control-btn" id="music-pause" type="button" data-solitude-action="musicToggle" data-solitude-stop="true" aria-label="{{ i18n "rightMenuMusicStop" }}" title="{{ i18n "rightMenuMusicStop" }}"><i class="solitude fas fa-pause" aria-hidden="true"></i></button>
     <button class="music-control-btn" id="music-play" type="button" data-solitude-action="musicToggle" data-solitude-stop="true" aria-label="{{ i18n "rightMenuMusicStart" }}" title="{{ i18n "rightMenuMusicStart" }}"><i class="solitude fas fa-play" aria-hidden="true"></i></button>
     <button class="music-control-btn" id="music-next" type="button" data-solitude-action="musicSkipForward" data-solitude-stop="true" aria-label="{{ i18n "rightMenuMusicForward" }}" title="{{ i18n "rightMenuMusicForward" }}"><i class="solitude fas fa-forward-step" aria-hidden="true"></i></button>
+    <button class="music-control-btn music-list-toggle" id="music-list-toggle" type="button" aria-label="歌曲列表" title="歌曲列表" aria-expanded="false" aria-controls="music-playlist"><i class="solitude fas fa-list-ul" aria-hidden="true"></i></button>
   </div>
   <meting-js id="{{ $cfg.id }}" server="{{ $cfg.server }}" type="{{ $cfg.type }}" mutex="true" volume="{{ $cfg.volume }}" preload="none" theme="var(--efu-main)" data-lrctype="0" order="random"></meting-js>
+  <div class="music-playlist" id="music-playlist" role="region" aria-label="歌曲列表" hidden>
+    <div class="music-playlist-header">
+      <span class="music-playlist-heading"><i class="solitude fas fa-list-ul" aria-hidden="true"></i>播放列表</span>
+      <span class="music-playlist-count" id="music-playlist-count"></span>
+      <button class="music-playlist-close" id="music-playlist-close" type="button" aria-label="关闭歌曲列表" title="关闭歌曲列表"><i class="solitude fas fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="music-playlist-body" id="music-playlist-body" tabindex="0">
+      <ol class="music-playlist-items" id="music-playlist-items"></ol>
+      <div class="music-playlist-empty" id="music-playlist-empty">歌单加载中…</div>
+    </div>
+  </div>
 </div>
