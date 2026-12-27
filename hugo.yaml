@@ -63,6 +63,7 @@ menus:
       weight: 30
       params:
         icon: fas fa-rss
+        newTab: true
 
 module:
   hugoVersion:
