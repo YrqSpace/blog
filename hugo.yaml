@@ -40,6 +40,9 @@ menus:
     - name: 联系
       pageRef: /contact
       weight: 70
+    - name: 音乐
+      pageRef: /music
+      weight: 75
     - name: 更多
       identifier: more
       weight: 80
@@ -126,6 +129,15 @@ params:
       name:
         class: text
         custom: "Tinkerlog's blog"
+    music:
+      enable: true
+      id: "6611539884"
+      server: netease
+      type: playlist
+      mutex: true
+      volume: 0.8
+      order: list
+    meting_api: https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r
     comment:
       use: tink
       commentBarrage: false
