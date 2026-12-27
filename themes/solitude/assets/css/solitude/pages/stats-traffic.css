@@ -1,0 +1,237 @@
+.stats-traffic {
+  --stats-pv-color: var(--efu-theme);
+  --stats-uv-color: #12998f;
+  --stats-plot-height: clamp(176px, 15vw, 203px);
+  min-width: 0;
+}
+
+[data-theme="dark"] .stats-traffic { --stats-uv-color: #65ccbd; }
+.stats-traffic [hidden] { display: none; }
+
+.stats-traffic-range {
+  color: var(--efu-secondtext);
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+
+.stats-traffic .stats-traffic-card { padding: 17px 22px; }
+
+.stats-traffic-header, .stats-periods, .stats-trend-legend, .stats-trend-legend > span {
+  display: flex;
+  align-items: center;
+}
+
+.stats-traffic-header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 13px;
+}
+
+.stats-trend-legend {
+  flex-wrap: wrap;
+  gap: 5px 22px;
+  color: var(--efu-fontcolor);
+  font-size: 13px;
+  font-weight: 630;
+  line-height: 1.4;
+}
+
+.stats-trend-legend > span { gap: 6px; }
+.stats-trend-legend b { color: var(--efu-secondtext); font-size: 11px; font-weight: 550; }
+.stats-trend-legend > span::before {
+  width: 20px;
+  border-top: 3px solid var(--series-color);
+  content: "";
+}
+.stats-trend-legend > .stats-uv::before { border-top: 2px dashed var(--series-color); }
+
+.stats-periods {
+  margin-inline-start: auto;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--efu-card-btn-bg);
+}
+
+.stats-periods button {
+  min-height: 28px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--efu-secondtext);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.stats-periods button:enabled:hover { color: var(--efu-theme); }
+
+.stats-periods button[aria-pressed="true"] {
+  color: var(--efu-theme);
+  background: var(--efu-card-bg);
+  box-shadow: 0 1px 4px rgb(35 48 83 / .14);
+}
+
+.stats-periods button:disabled { opacity: .6; cursor: default; }
+.stats-trend-stage { position: relative; }
+
+.stats-trend-plot {
+  height: var(--stats-plot-height);
+  border-radius: var(--efu-radius-sm);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.stats-trend-plot:focus-visible, .stats-periods button:focus-visible {
+  outline: 2px solid var(--efu-theme);
+  outline-offset: 3px;
+}
+
+.stats-trend-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: var(--efu-font-family);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-trend-plot text { fill: var(--efu-secondtext); }
+.stats-trend-grid { stroke: var(--efu-card-border); stroke-dasharray: 3 5; }
+.stats-trend-grid:first-child { stroke-dasharray: none; }
+.stats-traffic .stats-pv { --series-color: var(--stats-pv-color); }
+.stats-traffic .stats-uv { --series-color: var(--stats-uv-color); }
+
+.stats-trend-line {
+  fill: none;
+  stroke: var(--series-color);
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stats-trend-fill { fill: url(#stats-pv-wash); }
+.stats-trend-line.stats-uv { stroke-dasharray: 5 5; stroke-width: 1.9; }
+
+.stats-trend-point {
+  fill: var(--series-color);
+  stroke: var(--efu-card-bg);
+  stroke-width: 2;
+}
+
+.stats-trend-selection circle {
+  fill: var(--efu-card-bg);
+  stroke: var(--series-color);
+  stroke-width: 2.25;
+}
+
+.stats-trend-selection line {
+  stroke: var(--efu-secondtext);
+  stroke-opacity: .55;
+  stroke-dasharray: 3 4;
+}
+
+.stats-trend-tip {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 3px;
+  min-width: 120px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: #252e46;
+  box-shadow: var(--efu-shadow-blackdeep);
+  color: white;
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.stats-trend-tip strong { margin-bottom: 2px; color: inherit; }
+.stats-trend-tip > span { display: flex; align-items: center; gap: 6px; color: #d6dced; font-size: 11px; }
+.stats-trend-tip b { margin-inline-start: auto; color: #fff; }
+.stats-trend-tip > span::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--series-color) 75%, white);
+  content: "";
+}
+
+.stats-trend-meta { margin-top: 10px; color: var(--efu-secondtext); font-size: 13px; line-height: 1.5; }
+
+.stats-trend-empty {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  min-height: var(--stats-plot-height);
+  padding: 16px;
+  border-radius: var(--efu-radius-sm);
+  background: var(--efu-theme-op-light);
+  color: var(--efu-secondtext);
+  font-size: 14px;
+  text-align: center;
+}
+
+.stats-trend-empty::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: radial-gradient(var(--efu-theme-op) 1px, transparent 1px);
+  background-size: 14px 14px;
+  mask-image: linear-gradient(115deg, #000, transparent 52%, #000);
+  content: "";
+}
+
+.stats-trend-empty > i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--efu-card-border);
+  border-radius: var(--efu-radius-md);
+  background: var(--efu-card-bg);
+  color: var(--efu-theme);
+  box-shadow: var(--efu-shadow-border);
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stats-periods button {
+    transition: color var(--efu-motion-fast), background-color var(--efu-motion-fast), box-shadow var(--efu-motion-fast);
+  }
+
+  .stats-trend-tip:not([hidden]) { animation: stats-tip-in 130ms ease-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stats-periods button { transition: none; }
+}
+
+@keyframes stats-tip-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 680px) {
+  .stats-traffic-range { font-size: 10px; letter-spacing: normal; }
+  .stats-traffic .stats-traffic-card { padding: 13px 11px 11px; }
+  .stats-traffic-header { gap: 8px; margin-bottom: 10px; }
+  .stats-trend-legend { gap: 4px 9px; font-size: 11px; }
+  .stats-trend-legend > span { gap: 3px; }
+  .stats-trend-legend b { font-size: 9px; }
+  .stats-trend-legend > span::before { width: 12px; }
+  .stats-periods { gap: 0; padding: 2px; border-radius: 7px; }
+  .stats-periods button { min-height: 28px; padding: 4px 6px; border-radius: 5px; font-size: 11px; }
+}

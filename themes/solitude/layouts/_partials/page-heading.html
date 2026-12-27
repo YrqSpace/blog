@@ -1,0 +1,18 @@
+{{- $heading := partial "page-heading-data.html" .page -}}
+<header class="page-heading">
+  <h1{{ with .id }} id="{{ . }}"{{ end }} aria-label="{{ $heading.label | default .page.Title }}">
+    {{- if $heading.words -}}
+      {{- $heading.prefix -}}
+      <span class="page-heading-ending">
+        <span class="page-heading-words" data-rotating-words>
+          {{- range $i, $word := $heading.words -}}
+            <span data-rotating-word {{ if eq $i 0 }}data-show{{ else }}aria-hidden="true"{{ end }}>{{ $word }}</span>
+          {{- end -}}
+        </span>
+        {{- $heading.suffix -}}
+      </span>
+    {{- else -}}
+      {{- $heading.label | default .page.Title -}}
+    {{- end -}}
+  </h1>
+</header>

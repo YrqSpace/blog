@@ -1,0 +1,18 @@
+{{ $cfg := site.Params.solitude.envelope }}
+{{ if reflect.IsMap .Params.banner }}
+  {{ partial "page-heading.html" (dict "page" .) }}
+{{ else if and .Params.banner (eq (printf "%T" .Params.banner) "string") }}
+  {{ partial "feature-banner.html" (dict "page" . "kind" "message" "image" .Params.banner) }}
+{{ end }}
+<div class="article-container">
+  {{ with .Content }}<div class="message-intro">{{ . }}</div>{{ end }}
+  {{ if $cfg.enable }}
+    <div class="switch_message">
+      <button class="open" type="button" data-solitude-action="setTargetClass" data-solitude-target="#barrage" data-solitude-class="hide" data-solitude-enabled="false"><span>打开弹幕</span></button>
+      <button class="close" type="button" data-solitude-action="setTargetClass" data-solitude-target="#barrage" data-solitude-class="hide" data-solitude-enabled="true"><span>关闭弹幕</span></button>
+    </div>
+  {{ end }}
+</div>
+{{ if $cfg.enable }}
+  <div id="barrage" data-scope="{{ $cfg.scope | default "site" }}" data-line="{{ $cfg.line }}" data-speed="{{ $cfg.speed }}" data-hover="{{ $cfg.hover }}" data-loop="{{ $cfg.loop }}"></div>
+{{ end }}

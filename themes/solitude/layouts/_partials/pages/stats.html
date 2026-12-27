@@ -1,0 +1,72 @@
+{{- $zone := (time.AsTime "2000-01-01").Location -}}
+{{- $now := now.In $zone -}}
+{{- $content := partial "pages/stats-content-data.html" (dict
+  "posts" (where site.RegularPages "Section" "posts") "year" $now.Year "zone" $zone
+) -}}
+{{- $traffic := partial "data/page.html" (dict "page" . "key" "stats" "fallback" dict) -}}
+{{- $endpoint := strings.TrimSpace (site.Params.solitude.stats.endpoint | default "") -}}
+{{- $vercel := and (not $endpoint) site.Params.solitude.analytics.vercel.enable -}}
+{{- if $vercel }}{{ $endpoint = "/api/stats" }}{{ end -}}
+{{- $sample := and (not $endpoint) $traffic.demo -}}
+{{- $date := $now -}}
+{{- if $vercel -}}
+  {{- $date = $now.UTC -}}
+{{- else if and $sample $traffic.days -}}
+  {{- with (try (time.AsTime (index (sort $traffic.days "date" "desc") 0).date)).Value }}{{ $date = . }}{{ end -}}
+{{- end -}}
+{{- $day := $date.Format "2006-01-02" -}}
+{{- $views := "—" -}}
+{{- if and (not $endpoint) $traffic.days -}}
+  {{- range first 1 (where $traffic.days "date" $day) -}}
+    {{- if ne .pv nil }}{{ $views = lang.FormatNumber 0 .pv }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $hasComments := and (ne $traffic.comments nil) (not (and $endpoint $traffic.demo)) -}}
+{{- $comments := "—" -}}
+{{- if $hasComments }}{{ $comments = lang.FormatNumber 0 $traffic.comments }}{{ end -}}
+
+<section class="stats-page" id="stats-page" aria-labelledby="stats-title">
+  <div class="stats-intro">
+    {{ if reflect.IsMap .Params.banner }}
+      {{ partial "page-heading.html" (dict "page" . "id" "stats-title") }}
+    {{ else }}
+      <header class="page-heading"><h1 id="stats-title">{{ .Title }}</h1></header>
+    {{ end }}
+    <div class="stats-date">
+      {{ partial "pages/stats-icon.html" "calendar" }}
+      <time datetime="{{ $day }}" data-stats-display-day>{{ $date | time.Format (i18n "archiveDateFormat") }}</time>
+      {{ with $sample }}<span>{{ i18n "statsTrafficDemo" }}</span>{{ end }}
+    </div>
+  </div>
+
+  <div class="stats-overview">
+    {{ partial "pages/stats-today.html" (dict "day" $day "views" $views) }}
+    <article class="stats-card stats-metric stats-metric-posts">
+      <h2 class="stats-kpi-label">{{ partial "pages/stats-icon.html" "book" }}{{ i18n "statsArticleCount" }}</h2>
+      <p class="stats-kpi-value">{{ lang.FormatNumber 0 $content.total }} <small>{{ i18n "statsPostUnit" $content.total }}</small></p>
+      <ol class="stats-years">
+        {{ range $content.years }}
+          {{ $description := printf "%d · %s" .year (i18n "statsPostCount" .count) }}
+          <li title="{{ $description }}">
+            <span class="stats-year-track" aria-hidden="true"><i style="height: {{ printf "%.3f%%" (div (mul 100.0 .count) $content.yearPeak) | safeCSS }}"></i></span>
+            <time datetime="{{ .year }}">{{ .year }}</time><span class="stats-sr-only"> · {{ i18n "statsPostCount" .count }}</span>
+          </li>
+        {{ end }}
+      </ol>
+    </article>
+    {{ $metrics := slice
+      (dict "label" "statsWordCount" "icon" "words" "value" (lang.FormatNumber 0 $content.words))
+      (dict "label" "statsCommentTotal" "icon" "comment" "value" $comments)
+      (dict "label" "categories" "icon" "category" "value" (lang.FormatNumber 0 (len $content.categories)))
+      (dict "label" "tags" "icon" "tag" "value" (lang.FormatNumber 0 (len $content.tags))) }}
+    {{ range $metrics }}
+      <article class="stats-card stats-metric stats-metric-small">
+        <h2 class="stats-kpi-label">{{ partial "pages/stats-icon.html" .icon }}{{ i18n .label }}</h2>
+        <p class="stats-kpi-value"{{ if and (eq .label "statsCommentTotal") (not $hasComments) }} data-stats-comment-count{{ end }}>{{ .value }}</p>
+      </article>
+    {{ end }}
+  </div>
+
+  {{ partial "pages/stats-traffic.html" (dict "traffic" $traffic "endpoint" $endpoint "vercel" $vercel "zone" $zone) }}
+  {{ partial "pages/stats-creation.html" $content }}
+</section>

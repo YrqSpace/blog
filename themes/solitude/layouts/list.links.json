@@ -1,0 +1,2 @@
+{{- $groups := partialCached "data/links.html" . -}}
+{{- dict "links" $groups | jsonify -}}

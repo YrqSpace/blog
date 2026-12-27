@@ -1,0 +1,159 @@
+{
+  "title": "关于我",
+  "sections": [
+    // #region 自我介绍
+    {
+      "type": "intro",
+      "greeting": "嗨，很高兴认识你 👋",
+      "name_prefix": "我是",
+      "name": "伍拾柒",
+      "description": "也叫 everfu，平时写前端，偶尔写博客。",
+      "pursuit": {
+        "label": "空闲时间",
+        "lines": ["我喜欢"],
+        "rotating_words": ["戴上耳机听歌", "来一局大乱斗", "折腾数码设备"]
+      }
+    },
+    // #endregion
+
+    // #region 性格与照片
+    {
+      "type": "personality_photo",
+      "personality": {
+        "label": "性格",
+        "title": "主人公",
+        "type": "ENFJ-A",
+        "color": "#56ad83",
+        "image": "/img/demo/about/personality-enfj.svg",
+        "image_alt": "男性主人公人格的低多边形持剑人物插画",
+        "link": {
+          "text": "看看 ENFJ 的性格介绍",
+          "url": "https://www.16personalities.com/enfj-personality",
+          "external": true
+        }
+      },
+      "photo": {
+        "image": "/img/solitude/tidal-studio.webp",
+        "alt": "海边窗台的写作本，窗外的潮沟弯向岩岛"
+      }
+    },
+    // #endregion
+
+    // #region 日常工具与写作习惯
+    {
+      "type": "skills_career",
+      "skills": {
+        "label": "日常工具",
+        "title": "我的工具箱",
+        "items": [
+          {"name": "HTML", "icon": "fab fa-html5", "color": "#e34f26"},
+          {"name": "CSS", "icon": "fab fa-css3-alt", "color": "#264de4"},
+          {"name": "JavaScript", "icon": "fab fa-js", "color": "#d6a600"},
+          {"name": "TypeScript", "icon": "fas fa-code", "color": "#3178c6"},
+          {"name": "Git", "icon": "fab fa-git-alt", "color": "#f05032"},
+          {"name": "GitHub", "icon": "fab fa-github", "color": "#24292f"},
+          {"name": "Markdown", "icon": "fab fa-markdown", "color": "#475569"},
+          {"name": "MacBook Pro", "icon": "fas fa-laptop", "color": "#607d8b"},
+          {"name": "iPhone 14 Plus", "icon": "fas fa-mobile-screen", "color": "#425aef"},
+          {"name": "AirPods Pro 2s", "icon": "fas fa-headphones", "color": "#16a34a"}
+        ]
+      },
+      "career": {
+        "label": "写博客的小习惯",
+        "title": "从草稿到发布",
+        "summary": [
+          {"name": "先把卡住我的问题写成标题", "color": "#425aef"},
+          {"name": "一边试，一边记下有用的步骤", "color": "#ff4088"},
+          {"name": "照着文章再做一遍，没问题就发", "color": "#16a34a"}
+        ],
+        "timeline": {
+          "start": 0,
+          "end": 3,
+          "start_label": "草稿",
+          "end_label": "发布",
+          "track_label": "写作手记",
+          "aria_label": "我写一篇博客的三个步骤",
+          "events": [
+            {"label": "记下问题", "from": 0, "to": 1, "period": "起草", "color": "#425aef"},
+            {"label": "整理步骤", "from": 1, "to": 2, "period": "写作", "color": "#ff4088"},
+            {"label": "重新验证", "from": 2, "to": 3, "period": "发布前", "color": "#16a34a"}
+          ]
+        }
+      }
+    },
+    // #endregion
+
+    // #region 座右铭与专长
+    {
+      "type": "values",
+      "motto": {
+        "label": "座右铭",
+        "prefix": "破釜沉舟",
+        "content": "砥砺前行"
+      },
+      "expertise": {
+        "label": "写前端的乐趣",
+        "prefix": "把",
+        "specialist": "小想法",
+        "content": "做成",
+        "level": "网页"
+      }
+    },
+    // #endregion
+
+    // #region 游戏与音乐
+    {
+      "type": "interests",
+      "items": [
+        {
+          "variant": "game",
+          "label": "常玩的游戏",
+          "title": "英雄联盟",
+          "background": "/img/demo/about/game-aram-v2.webp",
+          "heroes": [
+            {"name": "老鼠", "image": "/img/demo/about/hero-twitch-v2.webp"},
+            {"name": "妮蔻", "image": "/img/demo/about/hero-neeko-v2.webp"},
+            {"name": "慧", "image": "/img/demo/about/hero-hwei-v2.webp"},
+            {"name": "梅尔", "image": "/img/demo/about/hero-mel-v2.webp"},
+            {"name": "小火龙", "image": "/img/demo/about/hero-smolder-v2.webp"},
+            {"name": "龙王", "image": "/img/demo/about/hero-aurelion-sol-v2.webp"}
+          ],
+          "right_text": "极地大乱斗",
+          "mode": {
+            "name": "大乱斗",
+            "tooltip": "极地大乱斗模式",
+            "image": "/img/demo/about/mode-aram-v2.webp"
+          }
+        },
+        {
+          "variant": "media",
+          "label": "耳机里常放的歌",
+          "title_lines": ["Rap、民谣、", "华语流行"],
+          "subtitle": "挑一首，边听边逛吧。",
+          "background": "/img/demo/about/music-listening-v2.webp",
+          "button": {
+            "text": "听我的歌单",
+            "url": "/music/",
+            "icon": "fas fa-circle-chevron-right",
+            "external": false
+          }
+        }
+      ]
+    },
+    // #endregion
+
+    // #region 写给来访的朋友
+    {
+      "type": "story",
+      "label": "写给来访的朋友",
+      "title": "最近在单曲循环哪首歌？",
+      "content": [
+        "如果我们刚认识，我大概会先问你这个问题。歌名可能没听过，但只要你说一句「等一下，副歌快到了」，我就想戴上耳机听听。",
+        "我的歌单有点杂。上一首还在听说唱，下一首可能就换成了民谣。有时一首老歌的前奏刚响，我就能想起第一次听它时，自己在忙什么。",
+        "翻翻[我常用的装备](/equipment/)，出门最常带的就是那副耳机。走路时我喜欢把歌单调成随机播放，偶尔碰上一首忘了名字、却还能跟着唱完的歌。",
+        "轮到你啦。给我[留个言](/message/)，写个歌名就好。如果愿意，也讲讲你和这首歌的故事。"
+      ]
+    }
+    // #endregion
+  ]
+}

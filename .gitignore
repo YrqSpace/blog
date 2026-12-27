@@ -1,0 +1,19 @@
+# 自动生成的文件（Cloudflare Pages 会自己在云端构建）
+public/
+resources/
+.hugo_build.lock
+hugo.exe
+.hugo-cache/
+
+# 本地环境与脚本
+.env
+.env.*
+!.env.example
+/data/
+/上传.bat
+*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,50 @@
+{{ $cfg := site.Params.solitude }}
+{{ $targets := slice "chrome115" "edge115" "firefox116" "ios16.4" "opera101" "safari16.4" }}
+{{ $vars := dict
+  "solitude-theme-light" $cfg.theme_color.light
+  "solitude-theme-dark" $cfg.theme_color.dark
+  "solitude-nav-hover-light" $cfg.theme_color.nav_hover_text.light
+  "solitude-nav-hover-dark" $cfg.theme_color.nav_hover_text.dark
+  "solitude-font-size" $cfg.font.font_size
+  "solitude-code-font-size" $cfg.font.code_font_size
+  "solitude-font-family" (css.Unquoted $cfg.font.font_family)
+  "solitude-code-font-family" (css.Unquoted $cfg.font.code_font_family)
+}}
+{{ $options := dict
+  "externals" (slice "/img/*")
+  "minify" (not hugo.IsDevelopment)
+  "sourceMap" (cond hugo.IsDevelopment "linked" "none")
+  "target" $targets
+  "vars" $vars
+}}
+{{ $shared := resources.Get "css/solitude/main.css" | css.Build (merge $options (dict "targetPath" "css/solitude.css")) }}
+{{ partial "style-link.html" (dict "asset" $shared) }}
+
+{{ $special := lower (or .Params.type .Layout) }}
+{{ $content := false }}
+{{ if or .IsPage .RawContent (and .IsSection (in (slice "message" "kit" "links" "brevity") $special)) }}
+  {{ $highlight := ne $cfg.highlight.enable false }}
+  {{ $content = resources.Get "css/solitude/content.css" | css.Build (merge $options (dict "targetPath" (cond $highlight "css/solitude-content-base.css" "css/solitude-content.css"))) }}
+  {{ if $highlight }}
+    {{ $palette := partialCached "code-styles.html" . $cfg.highlight.themes }}
+    {{ $palette = $palette | css.Build (dict "target" $targets "minify" (not hugo.IsDevelopment)) }}
+    {{ $content = slice $content $palette | resources.Concat "css/solitude-content.css" }}
+  {{ end }}
+  {{ if gt (len (intersect (split (replace (lower $cfg.comment.use) " " "") ",") (slice "twikoo" "waline" "artalk" "giscus"))) 0 }}
+    {{ $providers := resources.Get "css/solitude/integrations/providers.css" | css.Build $options }}
+    {{ $content = slice $content $providers | resources.Concat "css/solitude-content-providers.css" }}
+  {{ end }}
+{{ end }}
+{{ partial "style-link.html" (dict "asset" $content "slot" "content") }}
+
+{{ $pageStyle := false }}
+{{ if in (slice "about" "music" "brevity" "stats") $special }}
+  {{ $source := cond (eq $special "about") "css/solitude/about.css" (printf "css/solitude/pages/%s.css" $special) }}
+  {{ $pageStyle = resources.Get $source | css.Build (merge $options (dict "targetPath" (printf "css/solitude-%s.css" $special))) }}
+{{ end }}
+{{ partial "style-link.html" (dict "asset" $pageStyle "slot" "page") }}
+
+{{ with resources.Get "css/custom.css" }}
+  {{ $custom := . | css.Build (merge $options (dict "targetPath" "css/custom.css")) }}
+  {{ partial "style-link.html" (dict "asset" $custom "custom" true) }}
+{{ end }}

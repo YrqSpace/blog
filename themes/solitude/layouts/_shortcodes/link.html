@@ -1,0 +1,17 @@
+{{- $url := .Get "url" | default (.Get "link") | default (.Get 2) -}}
+{{- $title := .Get "title" | default (.Get 0) -}}
+{{- $description := .Get "desc" | default (.Get "subtitle") | default (.Get 1) -}}
+{{- $external := strings.HasPrefix $url "http" -}}
+<div class="solitude-tag tag-link-card">
+  <a class="solitude-tag tag-link" href="{{ $url | safeURL }}" {{ if $external }}target="_blank" rel="noopener noreferrer"{{ end }}>
+    <span class="tag-link-bottom">
+      <span class="tag-link-left" aria-hidden="true"><i class="fas fa-{{ if $external }}link{{ else }}house{{ end }}"></i></span>
+      <span class="tag-link-right">
+        <span class="tag-link-tips">{{ if $external }}引用站外链接{{ else }}站内链接{{ end }}</span>
+        <span class="tag-link-title">{{ $title }}</span>
+        {{ with $description }}<span class="tag-link-sitename">{{ . }}</span>{{ end }}
+      </span>
+      <i class="fas fa-{{ if $external }}arrow-up-right-from-square{{ else }}arrow-right{{ end }}" aria-hidden="true"></i>
+    </span>
+  </a>
+</div>

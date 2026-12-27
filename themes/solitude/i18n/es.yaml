@@ -1,0 +1,195 @@
+home: {other: Inicio}
+startReading: {other: Empezar a leer}
+homeRecommendations: {other: Artículos destacados}
+moreCategories: {other: Más categorías}
+categoryBarStart: {other: Volver al inicio de las categorías}
+backHome: {other: Volver al inicio}
+pageNotFound: {other: Página no encontrada}
+openGraphPage: {other: "Página {{ .Count }}"}
+backTop: {other: Volver arriba}
+homeSticky: {other: Fijado}
+homeNew: {other: Nuevo}
+homeRead: {other: No leído}
+randomPost: {other: Artículo aleatorio}
+console: {other: Consola}
+menu: {other: Menú}
+toggleTheme: {other: Cambiar tema}
+toggleAside: {other: Mostrar barra lateral}
+keyboardTitle: {other: Atajos del blog}
+keyboardToggle: {other: Activar o desactivar atajos}
+keyboardDisable: {other: Desactivar atajos}
+keyboardConsole: {other: Abrir consola}
+keyboardMusic: {other: Reproducir/pausar música}
+keyboardThemeDark: {other: Modo oscuro}
+keyboardThemeLight: {other: Modo claro}
+keyboardSearch: {other: Buscar en el sitio}
+keyboardRandomPost: {other: Artículo aleatorio}
+rightMenuLabel: {other: Menú contextual}
+rightMenuBack: {other: Atrás}
+rightMenuForward: {other: Adelante}
+rightMenuRefresh: {other: Recargar}
+rightMenuCopy: {other: Copiar texto}
+rightMenuPaste: {other: Pegar}
+rightMenuComment: {other: Citar}
+rightMenuNew: {other: Nueva pestaña}
+rightMenuLink: {other: Copiar enlace}
+rightMenuImage: {other: Copiar imagen}
+rightMenuDownloadImage: {other: Descargar}
+rightMenuSearch: {other: Buscar}
+rightMenuDark: {other: Oscuro}
+rightMenuLight: {other: Claro}
+rightMenuToTraditional: {other: A tradicional}
+rightMenuToSimplified: {other: A simplificado}
+rightMenuBarrageOpen: {other: Mostrar comentarios}
+rightMenuBarrageClose: {other: Ocultar comentarios}
+rightMenuMusicStart: {other: Reproducir}
+rightMenuMusicStop: {other: Pausar}
+rightMenuMusicBack: {other: Anterior}
+rightMenuMusicForward: {other: Siguiente}
+rightMenuMusicCopy: {other: Copiar título}
+rightMenuImageError: {other: Esta imagen no se puede copiar ni descargar.}
+rightMenuCtrlOriginal: {other: Mantén Ctrl + clic derecho para abrir el menú contextual del navegador}
+posts: {other: Artículos}
+brevityCount: {one: "{{ .Count }} actualización", other: "{{ .Count }} actualizaciones"}
+allPosts: {other: Todos los artículos}
+categories: {other: Categorías}
+tags: {other: Etiquetas}
+toc: {other: Contenido}
+recentPosts: {other: Artículos recientes}
+atomFeed: {other: Feed Atom}
+atomCopyAddress: {other: Copiar dirección del feed}
+atomUpdated: {other: Actualizado el}
+atomEmpty: {other: Aún no hay entradas.}
+archives: {other: Archivos}
+archiveAll: {other: Todos}
+archiveYearFilter: {other: Filtrar por año}
+archiveDateFormat: {other: 02/01/2006}
+archiveLoading: {other: Cargando artículos...}
+archiveLoadError: {other: No se pudieron cargar los artículos. Inténtalo de nuevo más tarde.}
+archiveEmpty: {other: No hay artículos de este año.}
+uncategorized: {other: Sin categoría}
+relatedPosts: {other: Artículos relacionados}
+relatedPostsLead: {other: Quienes disfrutaron este artículo también leyeron}
+browseRandomly: {other: Sorpréndeme}
+previousPost: {other: Anterior}
+nextPost: {other: Siguiente}
+previousPage: {other: Página anterior}
+nextPage: {other: Página siguiente}
+paginationNavigation: {other: Paginación}
+postNavigation: {other: Navegación de artículos}
+author: {other: Autor}
+license: {other: Licencia}
+copyrightSection: {other: Derechos de autor del artículo}
+copyrightActions: {other: Acciones del artículo}
+copyrightReprint: {other: Este artículo ha sido republicado desde otra fuente.}
+copyrightOriginalPrefix: {other: Este artículo se publica bajo la licencia}
+copyrightOriginalMiddle: {other: y ha sido publicado por}
+copyrightOriginalSuffix: {other: "."}
+copyLink: {other: Copiar enlace del artículo}
+shareTo: {other: Compartir en}
+comments: {other: Comentarios}
+commentsLoading: {other: Cargando comentarios…}
+recentComments: {other: Comentarios recientes}
+commentsEmpty: {other: Aún no hay comentarios}
+commentsError: {other: No se pudieron cargar los comentarios.}
+commentCancel: {other: "Cancelar"}
+commentPostAs: {other: "Comentar como ${name}"}
+commentVisitor: {other: "visitante"}
+commentGuest: {other: "Anónimo"}
+commentMention: {other: "Mencionar a un comentarista"}
+commentSort: {other: "Orden"}
+commentByTime: {other: "Recientes"}
+commentByReplies: {other: "Más respuestas"}
+commentFirst: {other: "Primer comentario"}
+commentRootCount: {other: "${count} comentarios principales"}
+commentMoreReplies: {other: "Ver más (${count})"}
+commentCollapseReplies: {other: "Ver menos respuestas"}
+commentReplyTo: {other: "En respuesta a"}
+commentSubmit: {other: Publicar comentario}
+commentProfile: {other: Datos del comentario}
+commentPlaceholder: {other: Escribe un comentario…}
+commentImage: {other: Imagen}
+commentLink: {other: Enlace}
+commentCode: {other: Código}
+commentEmoji: {other: Emoji}
+commentAnonymous: {other: Anónimo}
+commentParticipants: {other: "Participantes en los comentarios: ${names}"}
+commentMoreParticipants: {other: "${count} participantes más"}
+pageViews: {other: Visitas}
+search: {other: Buscar}
+randomPicks: {other: Selección aleatoria}
+popularPosts: {other: Artículos populares}
+featuredPosts: {other: Artículos destacados}
+closeSearch: {other: Cerrar búsqueda}
+searchPlaceholder: {other: Buscar artículos}
+searchEmpty: {other: "No hay resultados para ${query}"}
+searchHit: {other: "${hits} resultados en ${time} ms"}
+searchCount: {other: "${count} resultados"}
+searchLoading: {other: Buscando…}
+cardViewDetails: {other: Ver detalles}
+more: {other: Más}
+explore: {other: Explorar temas}
+frameworkBy: {other: "Framework:"}
+themeBy: {other: "Tema:"}
+themeDark: {other: Modo oscuro activado}
+themeLight: {other: Modo claro activado}
+dismissNotification: {other: Cerrar}
+copyArticleSuccess: {other: "Copiado. Incluye el enlace al artículo al compartirlo."}
+copySuccess: {other: Copiado}
+copyError: {other: Error al copiar}
+codeCopy: {other: Copiar}
+codeCopied: {other: Copiado}
+codeExpand: {other: Expandir todo}
+codeCollapse: {other: Contraer}
+timeDay: {other: días}
+timeHour: {other: horas}
+timeJust: {other: ahora}
+timeMinute: {other: minutos}
+timeMonth: {other: meses}
+dayUnit: {other: " días"}
+developerMode: {other: Modo desarrollador activado}
+commentHint: {other: Escribe un comentario}
+hello: {other: "Hola, "}
+welcomeBack: {other: "Bienvenido, "}
+linksLoading: {other: Cargando enlaces…}
+linksEmpty: {other: Todavía no hay enlaces.}
+linksData: {other: Ver los datos de enlaces}
+linksError: {other: No se pudieron cargar los enlaces.}
+retry: {other: Reintentar}
+randomLink: {other: Visitar un enlace aleatorio}
+visit: {other: Visitar}
+defaultSort: {other: Orden original}
+randomSort: {other: Orden aleatorio}
+sortLinks: {other: Cambiar orden}
+scrollLeft: {other: Desplazar a la izquierda}
+scrollRight: {other: Desplazar a la derecha}
+
+statsCreation: {other: "Actividad editorial"}
+statsPublishedThisYear: {one: "{{ .Count }} artículo publicado este año", other: "{{ .Count }} artículos publicados este año"}
+statsPopularTags: {other: "Etiquetas populares"}
+statsChangeYesterday: {other: "frente a ayer"}
+statsPageViews: {other: "Vistas"}
+statsVisitors: {other: "Visitantes"}
+statsCommentTotal: {other: "Comentarios totales"}
+statsArticleCount: {other: "Artículos"}
+statsWordCount: {other: "Palabras en total"}
+statsTodayViews: {other: "Visitas de hoy"}
+statsMonthlyPosts: {other: "Publicaciones por mes"}
+statsPostUnit: {one: "artículo", other: "artículos"}
+statsPostCount: {one: "{{ .Count }} artículo", other: "{{ .Count }} artículos"}
+statsCategoryDistribution: {other: "Distribución por categoría"}
+statsNoCategories: {other: "Aún no hay artículos con categoría"}
+statsSample: {other: "Ejemplo"}
+statsUnavailable: {other: "Sin datos"}
+statsTrafficTitle: {other: "Tendencia de visitas"}
+statsTrafficLoading: {other: "Cargando los datos de visitas…"}
+statsTrafficError: {other: "Los datos de visitas no están disponibles en este momento."}
+statsTrafficNeedsJs: {other: "Activa JavaScript para cargar los datos de visitas."}
+statsTrafficUpdated: {other: "Actualizado"}
+statsTrafficVisitorScope: {other: "Vercel renueva los identificadores de los visitantes cada día. Una misma persona puede volver a contarse en otro día."}
+statsTrafficDays: {other: "Últimos 30 días"}
+statsTrafficMonths: {other: "Últimos 12 meses"}
+statsTrafficEmpty: {other: "No hay datos de visitas"}
+statsTrafficDemo: {other: "Datos de ejemplo"}
+statsTrafficKeyboard: {other: "Usa las flechas izquierda y derecha para explorar el gráfico"}
+statsMonthLabel: {other: "{{ .Month }}"}

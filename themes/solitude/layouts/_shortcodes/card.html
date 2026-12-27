@@ -1,0 +1,32 @@
+{{- $title := .Get "title" | default (.Get "name") | default "未知" -}}
+{{- $url := .Get "url" -}}
+{{- $cover := .Get "cover" | default (.Get "bg") -}}
+{{- $description := .Inner | plainify | strings.TrimSpace | default (.Get "desc") -}}
+<article class="solitude-tag card_box tag-card {{ if $cover }}has-cover{{ else }}no-cover{{ end }} {{ if $url }}has-action{{ else }}no-action{{ end }}"
+  style="{{ with .Get "width" }}width:{{ . | safeCSS }};{{ end }}{{ with .Get "height" }}min-height:{{ . | safeCSS }};{{ end }}"
+  {{ if and $description (not $url) }}tabindex="0"{{ end }}>
+  {{ with $cover }}<div class="card_cover" aria-hidden="true" style="background-image:url('{{ . | safeURL }}')"></div>{{ end }}
+  {{ if or (.Get "icon") (.Get "tag") }}
+    <div class="card_top">{{ with .Get "icon" }}<i class="{{ . }}" aria-hidden="true"></i>{{ end }}{{ with .Get "tag" }}<span class="card_tag">{{ . }}</span>{{ end }}</div>
+  {{ end }}
+  <div class="card_content">
+    <span class="card_title">{{ $title }}</span>
+    {{ if isset .Params "star" }}
+      {{ $rating := string (.Get "star") }}
+      {{ if findRE "^[0-9]+([.][0-9]+)?$" $rating }}
+        <span class="card_rating" role="img" aria-label="{{ $rating }} / 5" title="{{ $rating }} / 5">
+          <span aria-hidden="true">★★★★★</span><span aria-hidden="true" class="card_stars" style="width:{{ mul (math.Min 5 (float $rating)) 20 }}%">★★★★★</span>
+        </span>
+      {{ else }}<span class="card_rating">{{ $rating }}</span>{{ end }}
+    {{ end }}
+  </div>
+  {{ if or $description $url }}
+    <div class="card_mask">
+      {{ with $description }}<p class="card_description">{{ . }}</p>{{ end }}
+      {{ with $url }}
+        <a class="card_cta card_action" href="{{ . | safeURL }}" aria-label="{{ i18n "cardViewDetails" }} · {{ $title }}"
+          {{ if strings.HasPrefix . "http" }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ i18n "cardViewDetails" }}</a>
+      {{ end }}
+    </div>
+  {{ end }}
+</article>

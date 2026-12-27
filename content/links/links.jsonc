@@ -1,0 +1,63 @@
+[
+  {
+    "name": "友情链接",
+    "description": "独立博客的朋友们，欢迎来串门",
+    "style": "list",
+    "entries": [
+      {
+        "name": "GitHub",
+        "description": "全球最大的代码托管与协作开发平台",
+        "link": "https://github.com/",
+        "avatar": "/img/links/github-icon-black.png"
+      },
+      {
+        "name": "博客大联盟",
+        "description": "发现中文独立博客，订阅喜欢的作者",
+        "link": "https://bo.ke/",
+        "avatar": ""
+      },
+      {
+        "name": "UpXuu's blog",
+        "description": "逐光而上！",
+        "link": "https://upxuu.com",
+        "avatar": "https://upxuu.com/images/me.jpg"
+      },
+      {
+        "name": "三段荒",
+        "description": "一位QQ群友",
+        "link": "https://sanduanhuang.dpdns.org/",
+        "avatar": "https://image.sanduanhuang.dpdns.org/sanduanhuang/uploads/2/%E7%BD%91%E7%AB%99/%E7%94%A8%E6%88%B7%E5%A4%B4%E5%83%8F/sanduanhuang.jpg"
+      },
+      {
+        "name": "林子浩的日记本",
+        "description": "记录普通人的普通日常。",
+        "link": "https://lzh1.cn",
+        "avatar": "https://s41.ax1x.com/2026/11/08/pnhDz0U.jpg"
+      },
+      {
+        "name": "Xf_blog",
+        "description": "学生、AI辅助开发、热爱折腾",
+        "link": "https://xfchannel.top/",
+        "avatar": "https://xfchannel.top/image/MEITU_20260128_220225596.jpg"
+      },
+      {
+        "name": "二叉树树",
+        "description": "Protect What You Love.",
+        "link": "https://2x.nz/",
+        "avatar": "https://q2.qlogo.cn/headimg_dl?dst_uin=2726730791&spec=0"
+      },
+      {
+        "name": "二星河hmの小窝",
+        "description": "人生是開發，不是預設",
+        "link": "https://www.xhehm.com",
+        "avatar": "https://www.xhehm.com/favicon.png"
+      },
+      {
+        "name": "BlogsClub",
+        "description": "一个相互包容的个人博客俱乐部，让博主们能够在这里共同进步。",
+        "link": "https://www.blogsclub.org/",
+        "avatar": "/img/links/blogsclub.jpg"
+      }
+    ]
+  }
+]

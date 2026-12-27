@@ -1,0 +1,88 @@
+name: Hugo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify the Vercel analytics function
+        run: node --test tests/vercel-stats.test.mjs
+
+      - name: Download Hugo v0.164.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 \
+            https://github.com/gohugoio/hugo/releases/download/v0.164.0/hugo_0.164.0_linux-amd64.tar.gz \
+            -o "$RUNNER_TEMP/hugo.tar.gz"
+          echo "d9c8b17285ea4ec004d9f814273ea910f2051ce02c284993fd1f91ba455ae50d  $RUNNER_TEMP/hugo.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP" hugo
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Build example site without Node.js
+        shell: bash
+        env:
+          HUGO_VERCEL_ENV: production
+          HUGO_VERCEL_OBSERVABILITY_CLIENT_CONFIG: '{"analytics":{"scriptSrc":"collector/script.js","viewEndpoint":"collector/view","eventEndpoint":"collector/event","sessionEndpoint":"collector/session"}}'
+        run: |
+          theme_name="${GITHUB_WORKSPACE##*/}"
+          hugo --source exampleSite --themesDir ../.. --theme "$theme_name" --cleanDestinationDir --gc --minify --panicOnWarning
+
+      - name: Verify generated routes and assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f exampleSite/public/index.html
+          test -f exampleSite/public/p/20260818.html
+          test -f exampleSite/public/categories/index.html
+          test -f exampleSite/public/tags/index.html
+          test -f exampleSite/public/about/index.html
+          test -f exampleSite/public/links/index.html
+          test -f exampleSite/public/stats/index.html
+          test -f exampleSite/public/404.html
+          test -s exampleSite/public/css/atom.css
+          test -s exampleSite/public/js/atom.js
+          python3 - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          feed = ET.parse("exampleSite/public/atom.xml").getroot()
+          assert feed.tag == "{http://www.w3.org/2005/Atom}feed", f"Unexpected feed root: {feed.tag}"
+
+          public = Path("exampleSite/public")
+          class CollectorCheck(HTMLParser):
+              found = False
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "script" and attrs.get("src") == "/collector/script.js":
+                      for key in ("view", "event", "session"):
+                          assert attrs.get(f"data-{key}-endpoint") == f"/collector/{key}"
+                      self.found = True
+
+          collector = CollectorCheck()
+          collector.feed((public / "stats/index.html").read_text())
+          assert collector.found, "Nested pages must load the collector from the origin root"
+          groups = json.loads((public / "links.json").read_text())["links"]
+          assert isinstance(groups, list) and any(group["link_list"] for group in groups)
+          page = (public / "links/index.html").read_text()
+          assert "data-friend-links-list" in page and "data-rotating-words" in page
+          assert "data-friend-links-banner" not in page, "The text heading replaces the avatar banner"
+          assert "cf-friends-link" not in page, "Friend link entries should load from links.json"
+          PY
+          test -f exampleSite/public/sitemap.xml
+          test -f exampleSite/public/robots.txt
+          test -f exampleSite/public/search.xml
+          find exampleSite/public/css -name 'solitude.*.css' -print -quit | grep -q .
+          find exampleSite/public/js -name 'solitude.*.js' -print -quit | grep -q .
