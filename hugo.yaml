@@ -149,5 +149,5 @@ params:
         - '<script defer src="/js/particles-init.js"></script>'
         - '<script defer src="/js/fish.js"></script>'
         - '<script defer src="/js/holiday-eggs.js"></script>'
-        - '<link rel="stylesheet" href="/css/tink-auth.css?v=14">'
-        - '<script type="module" src="/js/tink-auth-init.js?v=14"></script>'
+        - '<link rel="stylesheet" href="/css/tink-auth.css?v=15">'
+        - '<script type="module" src="/js/tink-auth-init.js?v=15"></script>'
