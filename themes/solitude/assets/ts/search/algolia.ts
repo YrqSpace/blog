@@ -381,7 +381,7 @@ class AlgoliaSearch {
     openSearch() {
         if (!this.elements.searchMask || !this.elements.searchDialog) return;
 
-        Solitude.animateIn(this.elements.searchMask, "to_show 0.2s ease-out");
+        Solitude.animateIn(this.elements.searchMask, "to_show 0.5s");
         this.elements.searchDialog.style.display = "flex";
         
         // 延迟聚焦以确保动画完成
@@ -403,8 +403,8 @@ class AlgoliaSearch {
     closeSearch() {
         if (!this.elements.searchMask || !this.elements.searchDialog) return;
 
-        Solitude.animateOut(this.elements.searchDialog, "search_close 0.2s ease-in");
-        Solitude.animateOut(this.elements.searchMask, "to_hide 0.2s ease-in");
+        Solitude.animateOut(this.elements.searchDialog, "search_close .5s");
+        Solitude.animateOut(this.elements.searchMask, "to_hide 0.5s");
         window.removeEventListener("resize", this.fixSafariHeight);
     }
 

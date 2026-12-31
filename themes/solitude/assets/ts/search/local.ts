@@ -179,7 +179,7 @@ class LocalSearch {
         if (!this.elements.searchMask || !this.elements.searchDialog) return;
 
         this.ensureSearchData();
-        Solitude.animateIn(this.elements.searchMask, 'to_show 0.2s ease-out');
+        Solitude.animateIn(this.elements.searchMask, 'to_show 0.5s');
         this.elements.searchDialog.style.display = 'flex';
         document.documentElement.classList.add('search-open');
         this.syncSearchState();
@@ -192,8 +192,8 @@ class LocalSearch {
     closeSearch() {
         if (!this.elements.searchMask || !this.elements.searchDialog) return;
 
-        Solitude.animateOut(this.elements.searchDialog, 'search_close 0.2s ease-in');
-        Solitude.animateOut(this.elements.searchMask, 'to_hide 0.2s ease-in');
+        Solitude.animateOut(this.elements.searchDialog, 'search_close .5s');
+        Solitude.animateOut(this.elements.searchMask, 'to_hide 0.5s');
         document.documentElement.classList.remove('search-open');
         window.removeEventListener('resize', this.fixSafariHeight);
     }
