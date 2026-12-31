@@ -14,8 +14,8 @@
   background: var(--efu-card-bg);
   border: var(--style-border);
   border-radius: 12px;
-  transition: 0.3s;
-  animation: slide-in 0.6s ease 0s 1 normal none running;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  animation: slide-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) 0s 1 normal none running;
   gap: 16px;
   flex-direction: column;
 }
@@ -241,9 +241,6 @@
   z-index: 1000;
   display: none;
   background: var(--efu-maskbgdeep);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transform: translateZ(0);
 }
 
 @media screen and (max-width: 767px) {
