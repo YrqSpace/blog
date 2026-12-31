@@ -1,5 +1,5 @@
 ---
-title: Waline 评论系统折腾记：自托管、字体和 PJAX 的三重坑
+title: Waline 评论系统记录：自托管、字体和 PJAX 的三重坑
 date: 2026-10-30
 
 cover: https://image.tinkerlog.dpdns.org/2026/10/2026-10-30-waline-cover.jpg

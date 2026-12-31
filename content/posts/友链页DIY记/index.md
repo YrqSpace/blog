@@ -1,5 +1,5 @@
 ---
-title: 友链页 DIY 记
+title: 友链页 DIY 记录
 date: 2026-10-26T23:00:00+08:00
 
 tags:

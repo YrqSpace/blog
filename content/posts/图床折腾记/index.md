@@ -1,5 +1,5 @@
 ---
-title: 图床折腾记：封面搬出仓库，结果栽在 jsDelivr 缓存上
+title: 图床迁移记录：封面搬出仓库，结果栽在 jsDelivr 缓存上
 date: 2026-10-29
 
 cover: https://image.tinkerlog.dpdns.org/2026/10/2026-10-29-cover.jpg

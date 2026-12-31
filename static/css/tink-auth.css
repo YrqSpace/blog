@@ -1676,6 +1676,25 @@ body.tk-no-scroll {
 /* ---------- 响应式 ---------- */
 
 @media (max-width: 560px) {
+  .tk-modal {
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .tk-modal-card {
+    max-height: calc(100vh - 20px);
+    padding: 24px 18px 18px;
+    border-radius: 20px;
+  }
+
+  .tk-modal-title {
+    font-size: 1.3rem;
+  }
+
+  .tk-modal-sub {
+    max-width: 29em;
+  }
+
   .tk-comments-title {
     font-size: 1.24rem;
   }

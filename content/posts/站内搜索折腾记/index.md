@@ -1,5 +1,5 @@
 ---
-title: 给 Hugo 博客装上 Pagefind 站内搜索，中文分词和样式都踩了一遍
+title: Hugo 博客站内搜索记录：Pagefind 中文分词和样式排错
 date: 2026-09-27
 
 cover: https://image.tinkerlog.dpdns.org/2026/09/2026-09-27-cover.jpg
