@@ -24,6 +24,7 @@ const state = {
   draft: "",
   replyTo: null,
   pendingReplyId: null,
+  authActionPending: false,
   submitting: false,
   captchaPending: false,
   commentCaptcha: null,
@@ -1020,7 +1021,14 @@ async function onAuthSubmit(event) {
 }
 
 async function handleLogout() {
-  if (!state.config) return;
+  if (!state.config || state.authActionPending) return;
+  state.authActionPending = true;
+  const logoutButton = document.querySelector('[data-tk-action="logout"]');
+  if (logoutButton) {
+    logoutButton.disabled = true;
+    logoutButton.textContent = "正在退出…";
+  }
+  showToast("正在退出登录…");
   let ok = false;
   try {
     const { response } = await apiFetch(joinUrl(state.apiBase, "/api/auth/sign-out"), {
@@ -1033,6 +1041,11 @@ async function handleLogout() {
     ok = false;
   }
   if (!ok) {
+    state.authActionPending = false;
+    if (logoutButton) {
+      logoutButton.disabled = false;
+      logoutButton.textContent = "退出";
+    }
     showToast("退出失败，请检查网络后重试");
     return;
   }
@@ -1046,6 +1059,7 @@ async function handleLogout() {
   renderNav();
   renderEditor();
   await loadComments();
+  state.authActionPending = false;
   showToast("已退出登录");
 }
 
