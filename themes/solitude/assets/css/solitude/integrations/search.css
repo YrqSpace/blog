@@ -16,6 +16,8 @@
   border-radius: 12px;
   transition: 0.3s;
   animation: slide-in 0.6s ease 0s 1 normal none running;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
   gap: 16px;
   flex-direction: column;
 }
@@ -244,6 +246,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transform: translateZ(0);
+  will-change: opacity;
 }
 
 @media screen and (max-width: 767px) {

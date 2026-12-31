@@ -1307,3 +1307,13 @@
     transition: none;
   }
 }
+
+/* 浮层打开时隐藏背景 canvas，避免 backdrop-filter 因背景持续动画而每帧重算 */
+html.search-open #particles-js,
+html.search-open #jsi-flying-fish-container,
+body.tk-no-scroll #particles-js,
+body.tk-no-scroll #jsi-flying-fish-container,
+body:has(#console.show) #particles-js,
+body:has(#console.show) #jsi-flying-fish-container {
+  visibility: hidden;
+}

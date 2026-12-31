@@ -727,6 +727,7 @@
   align-items: center;
   opacity: 0;
   transition: 0.3s ease-out;
+  will-change: opacity;
   pointer-events: none;
   user-select: none;
 }
@@ -792,6 +793,7 @@
   opacity: 0;
   transform: translateY(20px);
   transition: 0.3s;
+  will-change: transform, opacity;
 }
 
 @media screen and (max-width: 768px) {
@@ -900,6 +902,7 @@
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   transition: backdrop-filter 0.3s, -webkit-backdrop-filter 0.3s;
+  will-change: opacity;
 }
 
 #console .author-content-item-tips {
@@ -933,6 +936,7 @@
   opacity: 0;
   transform: translateY(20px);
   transition: 0.3s;
+  will-change: transform, opacity;
 }
 
 #console .button-group .console-btn-item {
