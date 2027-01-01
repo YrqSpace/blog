@@ -1,0 +1,40 @@
+name: Warm EdgeOne cache
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "tools/**"
+      - "README.md"
+      - ".gitignore"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warm-edgeone-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Wait for Pages and EdgeOne deployment
+        if: github.event_name == 'push'
+        run: sleep 90
+
+      - name: Warm all pages and assets
+        env:
+          WARM_SITE_URL: https://tink.kz.ci/
+          WARM_CONCURRENCY: "6"
+        run: node tools/warm-edgeone.mjs
