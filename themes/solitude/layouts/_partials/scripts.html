@@ -19,9 +19,9 @@
     {{- with $collector.eventEndpoint }} data-event-endpoint="{{ . }}"{{ end }}
     {{- with $collector.sessionEndpoint }} data-session-endpoint="{{ . }}"{{ end }}></script>
 {{ end }}
-<script src="{{ "js/third_party/swup.umd.js" | relURL }}"></script>
-<script defer src="{{ "js/third_party/waterfall.min.js" | relURL }}"></script>
-{{ if $cfg.lazyload.enable }}<script src="{{ $cfg.cdn.lazyload }}"></script>{{ end }}
+<script src="{{ "js/third_party/swup.umd.js" | relURL }}?v=1"></script>
+<script defer src="{{ "js/third_party/waterfall.min.js" | relURL }}?v=1"></script>
+{{ if $cfg.lazyload.enable }}<script defer src="{{ $cfg.cdn.lazyload }}"></script>{{ end }}
 {{ if $cfg.typeit }}<script defer src="{{ $cfg.cdn.typeit }}"></script>{{ end }}
 {{ if and $cfg.search.enable (eq $cfg.search.type "algolia") }}<script src="{{ $cfg.cdn.algoliasearch }}"></script><script src="{{ $cfg.cdn.instantsearch }}"></script>{{ end }}
 {{ if $cfg.music.enable }}<script>window.meting_api={{ $cfg.meting_api | jsonify | safeJS }};</script><script defer src="{{ $cfg.cdn.aplayer_js }}"></script><script defer src="{{ $cfg.cdn.meting_js }}"></script>{{ end }}
