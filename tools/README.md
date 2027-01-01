@@ -51,3 +51,16 @@ py tools/new-post.py --title "标题" --dry-run --cover-out preview.jpg
 上传后会先通过 GitHub API 核对文件大小，再等 45 秒后用带随机 query 的地址访问公开域名，避免把 CDN 的 404 留给正式链接。等不了可以 `--verify-delay 0` 或 `--no-verify`；校验失败时图片已在仓库、文章不会写入，防止把坏链接写进 `cover`。
 
 可覆盖的配置：`TINK_IMAGE_REPO`、`TINK_IMAGE_BRANCH`、`TINK_IMAGE_BASE_URL`、`TINK_IMAGE_DIR`、`--verify-delay`、`--verify-timeout`。
+
+## FontAwesome 子集
+
+站点不再加载 FontAwesome 全量 CSS 和字体，`hugo.yaml` 里的 `cdn.fontawesome` 指向本地 `static/fonts/fontawesome/fontawesome-subset.css`。这份 CSS 和 `*-subset.woff2` 由 `tools/subset-fontawesome.py` 生成：扫描当前模板、文章和脚本实际用到的 `fa-*` 图标，只保留对应规则、核心样式和实际用到的修饰类（目前有 `fa-spin`），再裁出 solid / brands / regular 字体。
+
+以后文章或模板里用了新图标，在 `blog/` 目录下重跑：
+
+```powershell
+py -m pip install -r tools/requirements.txt
+py tools/subset-fontawesome.py
+```
+
+然后把 `hugo.yaml` 中 `cdn.fontawesome` 的 `?v=` 版本号改一下，避免浏览器继续用旧 CSS。脚本遇到不认识的 `fa-*` 类会直接报错，不会悄悄漏图标；生成结果和 `LICENSE.txt` 一起提交。首次运行需要联网下载 FontAwesome Free 7.3.0 的原始 CSS 和字体，缓存在 `tools/.previews/fa-subset/`（本地忽略）。

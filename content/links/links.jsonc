@@ -57,6 +57,12 @@
         "description": "一个相互包容的个人博客俱乐部，让博主们能够在这里共同进步。",
         "link": "https://www.blogsclub.org/",
         "avatar": "/img/links/blogsclub.jpg"
+      },
+      {
+        "name": "lcrworld'blog",
+        "description": "lcrworld的个人博客，分享文章，记录日常",
+        "link": "https://lcrworld.xyz/",
+        "avatar": "https://lcrworld.xyz/default-avatar.jpeg"
       }
     ]
   }
