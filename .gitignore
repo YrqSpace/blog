@@ -12,6 +12,8 @@ hugo.exe
 /data/
 /上传.bat
 *.log
+/tools/.previews/
+/tools/__pycache__/
 
 # 系统与编辑器
 .DS_Store
