@@ -76,6 +76,8 @@ params:
   author:
     name: Tinkerlog
   solitude:
+    katex:
+      enable: false
     cdn:
       fontawesome: https://fastly.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.0/css/all.min.css
       pjax: https://fastly.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js

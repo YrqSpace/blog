@@ -1,4 +1,119 @@
 (() => {
+  let fancyboxLoad: Promise<void> | null = null;
+  let fancyboxReady = false;
+  let fancyboxOptions: Record<string, any> | null = null;
+  let fancyboxWaitingForClick = false;
+
+  const bindFancybox = () => {
+    if (window.fancyboxRun || !window.Fancybox || !fancyboxOptions) return;
+    window.Fancybox.bind("[data-fancybox]", fancyboxOptions);
+    window.fancyboxRun = true;
+  };
+
+  const loadFancybox = () => {
+    if (fancyboxReady && window.Fancybox) return Promise.resolve();
+    if (fancyboxLoad) return fancyboxLoad;
+    const { fancyapps_css: cssHref, fancyapps_js: jsSrc } =
+      Solitude.config.cdn || {};
+    if (!cssHref || !jsSrc) {
+      return Promise.reject(new Error("Fancybox assets are not configured"));
+    }
+
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = cssHref;
+    link.dataset.fancyboxAsset = "style";
+    const script = document.createElement("script");
+    script.src = jsSrc;
+    script.async = true;
+    script.dataset.fancyboxAsset = "script";
+
+    const cssReady = new Promise<void>((resolve, reject) => {
+      link.addEventListener("load", () => resolve(), { once: true });
+      link.addEventListener(
+        "error",
+        () => reject(new Error("Fancybox stylesheet failed to load")),
+        { once: true }
+      );
+      document.head.appendChild(link);
+    });
+    const jsReady = new Promise<void>((resolve, reject) => {
+      script.addEventListener(
+        "load",
+        () =>
+          window.Fancybox
+            ? resolve()
+            : reject(new Error("Fancybox script did not initialize")),
+        { once: true }
+      );
+      script.addEventListener(
+        "error",
+        () => reject(new Error("Fancybox script failed to load")),
+        { once: true }
+      );
+      document.head.appendChild(script);
+    });
+
+    fancyboxLoad = Promise.all([cssReady, jsReady])
+      .then(() => {
+        fancyboxReady = true;
+      })
+      .catch((error) => {
+        link.remove();
+        script.remove();
+        fancyboxLoad = null;
+        fancyboxReady = false;
+        throw error;
+      });
+    return fancyboxLoad;
+  };
+
+  const detachFancyboxClick = () => {
+    if (!fancyboxWaitingForClick) return;
+    fancyboxWaitingForClick = false;
+    document.removeEventListener("click", openFancyboxAfterLoad, true);
+  };
+
+  const openFancyboxAfterLoad = (event: MouseEvent) => {
+    if (
+      !(event.target instanceof Element) ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    const anchor = event.target.closest(
+      "a[data-fancybox]"
+    ) as HTMLAnchorElement | null;
+    if (!anchor) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    const href = anchor.href;
+
+    loadFancybox()
+      .then(() => {
+        if (!fancyboxReady) return;
+        detachFancyboxClick();
+        bindFancybox();
+        anchor.click();
+      })
+      .catch(() => {
+        detachFancyboxClick();
+        // If the optional library cannot load, keep the image usable as a plain link.
+        window.location.assign(href);
+      });
+  };
+
+  const waitForFancyboxClick = () => {
+    if (fancyboxWaitingForClick) return;
+    fancyboxWaitingForClick = true;
+    document.addEventListener("click", openFancyboxAfterLoad, true);
+  };
+
   const utilsFn = {
     throttle: (func, wait, { leading = true, trailing = true } = {}) => {
       let timeout,
@@ -133,42 +248,45 @@
           }
         });
 
-        if (!window.fancyboxRun) {
-          Fancybox.bind("[data-fancybox]", {
-            Hash: false,
-            Carousel: {
-              transition: "slide",
-              Thumbs: { showOnStart: false },
-              Zoomable: { Panzoom: { maxScale: 4 } },
-              Toolbar: {
-                display: {
-                  left: ["counter"],
-                  middle: [],
-                  right: ["thumbs", "close"],
-                },
+        fancyboxOptions = {
+          Hash: false,
+          Carousel: {
+            transition: "slide",
+            Thumbs: { showOnStart: false },
+            Zoomable: { Panzoom: { maxScale: 4 } },
+            Toolbar: {
+              display: {
+                left: ["counter"],
+                middle: [],
+                right: ["thumbs", "close"],
               },
-              breakpoints: {
-                "(min-width: 768px)": {
-                  Toolbar: {
-                    display: {
-                      left: ["counter"],
-                      middle: [
-                        "zoomIn",
-                        "zoomOut",
-                        "toggle1to1",
-                        "rotateCCW",
-                        "rotateCW",
-                        "flipX",
-                        "flipY",
-                      ],
-                      right: ["autoplay", "thumbs", "close"],
-                    },
+            },
+            breakpoints: {
+              "(min-width: 768px)": {
+                Toolbar: {
+                  display: {
+                    left: ["counter"],
+                    middle: [
+                      "zoomIn",
+                      "zoomOut",
+                      "toggle1to1",
+                      "rotateCCW",
+                      "rotateCW",
+                      "flipX",
+                      "flipY",
+                    ],
+                    right: ["autoplay", "thumbs", "close"],
                   },
                 },
               },
             },
-          });
-          window.fancyboxRun = true;
+          },
+        };
+        if (window.fancyboxRun) return;
+        if (fancyboxReady && window.Fancybox) {
+          bindFancybox();
+        } else {
+          waitForFancyboxClick();
         }
       }
     },

@@ -10,6 +10,7 @@ declare global {
     TypeIt?: any;
     ColorThief?: any;
     lazyLoadInstance?: any;
+    Fancybox?: any;
     fancyboxRun?: boolean;
     meting_api?: string;
   }
