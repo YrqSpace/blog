@@ -1,6 +1,11 @@
-# 新建文章：YAML + 封面 + 图床
+# 新建文章：双击 bat，和旧版差不多
 
-`new-post.py` 用来起一篇新文章：生成 Hugo 的 YAML front matter，顺手画一张 1200×675 的封面、推到图床，再把线上地址写回 `cover`。
+双击工作区根目录的 `new-post.bat`，会依次问：
+
+1. **标题**
+2. **标签**（逗号分隔，回车默认 `折腾`）
+
+然后自动生成旧版那种纸感封面 → 推到图床 → 写 `content/posts/标题/index.md` 的 front matter → 用 VS Code 打开（没装就打开记事本）。写完跑 `上传.bat` 就行。
 
 ## 安装
 
@@ -8,28 +13,36 @@
 py -m pip install -r tools/requirements.txt
 ```
 
-需要 Pillow；装了 `jieba` 标题会按中文词换行，没装则退回逐字换行。字体默认用系统的 `NotoSansSC-VF.ttf`，其他路径可以用环境变量 `TINK_FONT` 指定。
+需要 Pillow；装了 `jieba` 标题会按中文词换行，没装则退回逐字换行。字体优先用系统的微软雅黑粗体/常规体，找不到时退回 Noto Sans SC（可用 `TINK_FONT` 指定）。
 
-## 用法
+## 封面
+
+默认 `--style paper`：和旧 `new-post.ps1` 几乎一样的米白纸底、左侧 16px 深竖条、`Tinker Log / 折腾记录`、深色粗体大标题、赭色强调线、底部标签和日期。仍然是 1200×675 JPG，88px 起自动缩字号、最多三行；区别是中文标题用 jieba 按词换行，不会把“反馈”“脚本”这种词从中间切开。
+
+之前那版墨蓝底反色封面还保留着，加 `--style ink` 即可：
+
+```powershell
+py tools/new-post.py --title "标题" --style ink --dry-run --cover-out preview.jpg
+```
+
+`paper` 更像旧封面，在浅色主题里最自然；`ink` 在深色主题里更融。
+
+## 命令行用法
 
 在 `blog/` 目录下：
 
 ```powershell
-# 生成草稿：content/posts/标题/index.md
-py tools/new-post.py --title "把博客封面换成脚本生成" --slug script-cover --tags "Hugo,封面,折腾" --description "一句话摘要"
+# 直接生成草稿
+py tools/new-post.py --title "文章标题" --slug my-post --tags "Hugo,折腾" --description "一句话摘要"
+
+# 加 --publish 直接写成 draft: false；同名文章加 --force 才覆盖
+py tools/new-post.py --title "写完的文章" --slug done --publish
 
 # 只看看封面，不上传、不写文章
 py tools/new-post.py --title "标题" --dry-run --cover-out preview.jpg
-
-# 写完直接发布
-py tools/new-post.py --title "写完的文章" --slug done --publish
 ```
 
-默认是 `draft: true`。生成后只有 front matter，正文留空。`--date` 支持 `2027-01-01` 或 `2027-01-01 08:30`，不写用当前时间。
-
-## 封面
-
-墨蓝底、米白标题、暖橙点缀，左上偏冷、右下偏暖。它延续了旧封面的米白/墨蓝/暖橙配色，但反过来了：浅色页面上是一张稳稳的深色卡片，深色页面上也不会变成刺眼的亮块。标题自动选字号（字多就缩小，中文尽量按词换行），右下是日期，左下是第一个标签。
+不写 `--title` 也可以直接交互输入；`--date` 支持 `2027-01-01` 或 `2027-01-01 08:30`。生成后只有 front matter，正文留空。默认是 `draft: true`，文件夹名等于标题，`slug` 自动从标题的英文部分取，取不到就用日期。
 
 ## 图床
 

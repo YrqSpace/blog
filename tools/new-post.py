@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """新建 TinkerLog 文章：front matter + 封面生成 + 封面上传图床。
 
+最省事：双击工作区根目录的 new-post.bat，按提示输入标题和标签，写完自动打开编辑器。
+默认封面沿用之前 new-post.ps1 的纸感编辑风；想要反色的墨蓝版可以加 --style ink。
+
 用法示例：
     py tools/new-post.py --title "把博客封面换成脚本生成" ^
         --slug script-cover --tags "Hugo,封面,折腾" ^
@@ -73,6 +76,17 @@ ACCENT_SOFT = (244, 184, 112)
 MUTED = (176, 188, 202)
 
 BRAND = "TinkerLog / 折腾记录"
+
+# 旧版 PS1 的纸感配色，默认封面照这套来，尽量和以前一模一样。
+PAPER_BG = (244, 241, 234)
+PAPER_SPINE = (36, 49, 60)
+PAPER_TITLE = (30, 40, 47)
+PAPER_BODY = (36, 49, 60)
+PAPER_RULE = (185, 178, 164)
+PAPER_ACCENT = (194, 100, 60)
+PAPER_META = (110, 106, 96)
+PAPER_BRAND = "Tinker Log / 折腾记录"
+
 NO_LINE_START = set("，。、；：？！）】》」』”’…,.:;?!)]}%")
 NO_LINE_END = set("（【《「『“‘([{")
 
@@ -112,6 +126,24 @@ def get_font(size: int, weight: int = 600) -> ImageFont.FreeTypeFont:
     return FONT_CACHE[key]
 
 
+PAPER_FONT_BOLD = Path(r"C:\Windows\Fonts\msyhbd.ttc")
+PAPER_FONT_REGULAR = Path(r"C:\Windows\Fonts\msyh.ttc")
+PAPER_FONT_CACHE: dict[tuple[int, bool], ImageFont.FreeTypeFont] = {}
+
+
+def get_paper_font(size: int, bold: bool) -> ImageFont.FreeTypeFont:
+    """旧封面用的是微软雅黑粗体/常规体；这台机器没有就退回 Noto。"""
+    key = (size, bold)
+    if key not in PAPER_FONT_CACHE:
+        path = PAPER_FONT_BOLD if bold else PAPER_FONT_REGULAR
+        if path.is_file():
+            font = ImageFont.truetype(str(path), size)
+        else:
+            font = get_font(size, 700 if bold else 400)
+        PAPER_FONT_CACHE[key] = font
+    return PAPER_FONT_CACHE[key]
+
+
 def text_width(text: str, font: ImageFont.FreeTypeFont) -> float:
     return font.getlength(text)
 
@@ -128,9 +160,11 @@ def tracked_width(text: str, font, tracking: float) -> float:
 
 
 def draw_tracked(draw, x: float, y: float, text: str, font, fill, tracking: float) -> None:
+    # 同一个 baseline，别按每个字自己的 bbox 顶对齐，不然 i / g 会上下跳。
+    baseline_y = y - draw.textbbox((0, 0), "T国", font=font)[1]
     for ch in text:
         bbox = draw.textbbox((0, 0), ch, font=font)
-        draw.text((x - bbox[0], y - bbox[1]), ch, font=font, fill=fill)
+        draw.text((x - bbox[0], baseline_y), ch, font=font, fill=fill)
         x += text_width(ch, font) + tracking
 
 
@@ -295,7 +329,59 @@ def add_soft_glow(base: Image.Image, box: tuple[int, int, int, int], color, blur
     return Image.alpha_composite(base, layer)
 
 
-def make_cover(title: str, label: str, date_text: str, out_path: Path) -> Path:
+def fit_paper_title(title: str) -> tuple[ImageFont.FreeTypeFont, list[str], int, int]:
+    """旧版封面是 88px 起、最多三行、不够就缩字号；这里沿用同一套尺度。"""
+    for size in range(88, 41, -6):
+        font = get_paper_font(size, True)
+        lines = wrap_title(title, font, 1000)
+        line_height = round(size * 1.32)
+        if len(lines) <= 3:
+            return font, lines, line_height, line_height * len(lines)
+    # 极长标题兜底：再缩一点，宁可多一行也不叠到页脚。
+    size = 36
+    font = get_paper_font(size, True)
+    lines = wrap_title(title, font, 1000)
+    line_height = round(size * 1.32)
+    return font, lines, line_height, line_height * len(lines)
+
+
+def make_cover_paper(title: str, label: str, date_text: str, out_path: Path) -> Path:
+    """复刻旧版 new-post.ps1 的纸感封面：纸底、深竖条、大标题、赭色线、标签和日期。"""
+    img = Image.new("RGB", (W, H), PAPER_BG)
+    draw = ImageDraw.Draw(img)
+
+    # 左侧深竖条
+    draw.rectangle((0, 0, 15, H - 1), fill=PAPER_SPINE)
+
+    # 顶部小标题（逐字加字距）和细线
+    kicker_font = get_paper_font(24, True)
+    draw_tracked(draw, 96, 80, PAPER_BRAND, kicker_font, PAPER_BODY, 3.0)
+    draw.line((96, 128, 292, 128), fill=PAPER_RULE, width=2)
+
+    # 标题：大字号粗体，深色；位置按旧版的 GDI 行盒偏移对齐
+    font, lines, line_height, block_h = fit_paper_title(title)
+    old_top = ((H - 40) - block_h) / 2
+    visible_top = int(old_top + 16)
+    for i, line in enumerate(lines):
+        draw_top(draw, 112, visible_top + i * line_height, line, font, PAPER_TITLE)
+
+    # 标题下方赭色强调线
+    accent_y = int(old_top + block_h + 8) - 2
+    draw.rectangle((96, accent_y, 168, accent_y + 3), fill=PAPER_ACCENT)
+
+    # 底部：橙色小方块 + 标签；日期右对齐
+    meta_font = get_paper_font(21, False)
+    draw.rectangle((96, 596, 105, 605), fill=PAPER_ACCENT)
+    draw_top(draw, 118, 594, label[:32], meta_font, PAPER_META)
+    date_right = W - 96 - text_width(date_text, meta_font)
+    draw_top(draw, date_right, 594, date_text, meta_font, PAPER_META)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_path, "JPEG", quality=92, optimize=True, progressive=True, subsampling=0)
+    return out_path
+
+
+def make_cover_ink(title: str, label: str, date_text: str, out_path: Path) -> Path:
     """1200×675 的 TinkerLog 封面：墨蓝底、米白标题、暖橙点缀、细线年轮。"""
     img = vertical_gradient(INK_TOP, INK_BOTTOM).convert("RGBA")
 
@@ -378,6 +464,12 @@ def make_cover(title: str, label: str, date_text: str, out_path: Path) -> Path:
             break
         quality -= 2
     return out_path
+
+
+def make_cover(title: str, label: str, date_text: str, out_path: Path, style: str = "paper") -> Path:
+    if style == "ink":
+        return make_cover_ink(title, label, date_text, out_path)
+    return make_cover_paper(title, label, date_text, out_path)
 
 
 def draw_tracked_right(draw, right: float, y: float, text: str, font, fill, tracking: float) -> None:
@@ -621,25 +713,31 @@ def parse_date(raw: str | None) -> datetime:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        description="生成 Hugo 文章（YAML front matter + 封面），并把封面推到图床。",
+        description="生成 Hugo 文章（YAML front matter + 封面），并把封面推到图床。默认封面是旧版的纸感编辑风。",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
+            "双击根目录的 new-post.bat 会进入交互模式（问标题和标签，生成后打开编辑器）。\n"
             "例子：\n"
             "  py tools/new-post.py --title \"把博客封面换成脚本生成\" --slug script-cover "
             "--tags \"Hugo,封面,折腾\"\n"
             "  py tools/new-post.py --title \"标题\" --dry-run --cover-out preview.jpg\n"
+            "  py tools/new-post.py --title \"标题\" --style ink\n"
             "  py tools/new-post.py --title \"已经写完的文章\" --slug done --publish\n\n"
             "上传：默认推到旁边的本地图床克隆 ../hugo-pic-bed（git + SSH）；\n"
             "设了 GITHUB_TOKEN 则走 GitHub Contents API，可用 --api 强制方式。\n"
         ),
     )
-    p.add_argument("--title", required=True, help="文章标题")
+    p.add_argument("--title", help="文章标题；不带参数或加 --interactive 时会提问")
+    p.add_argument("-i", "--interactive", action="store_true", help="像旧版 new-post.ps1 一样，提示输入标题/标签，生成后打开编辑器")
+    p.add_argument("--style", choices=("paper", "ink"), default="paper", help="封面样式：paper=旧版纸感（默认），ink=墨蓝反色版")
     p.add_argument("--slug", help="URL 里的英文 slug；不写就尽量从标题提取，提不出用日期")
     p.add_argument("--description", "--desc", dest="description", default="", help="文章摘要，可空")
     p.add_argument("--tags", default="", help="标签，用逗号分隔，例如：Hugo,折腾,封面")
     p.add_argument("--date", help="发布时间，如 2027-01-01 或 2027-01-01 08:30；默认现在")
     p.add_argument("--folder", help="content/posts 下的文件夹名；默认等于标题")
     p.add_argument("--publish", action="store_true", help="直接写成 draft: false（默认是草稿）")
+    p.add_argument("--force", action="store_true", help="同名文章已存在时直接覆盖")
+    p.add_argument("--no-open", action="store_true", help="交互模式下生成后不自动打开编辑器")
     p.add_argument("--dry-run", action="store_true", help="只生成封面，不上传也不写文章")
     p.add_argument("--cover-out", help="本地封面保存到哪里（不写则临时生成，文章写完后删除）")
     p.add_argument("--out-dir", help="文章输出根目录（默认 content/posts），测试时用")
@@ -653,13 +751,48 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
+def ask(prompt: str, default: str = "") -> str:
+    try:
+        answer = input(f"{prompt}：").strip()
+    except EOFError:
+        return default
+    return answer or default
+
+
+def open_editor(path: Path) -> None:
+    code = shutil.which("code")
+    try:
+        if code:
+            subprocess.Popen(f'"{code}" "{path}"', shell=True)
+        else:
+            subprocess.Popen(["notepad.exe", str(path)])
+    except OSError as exc:
+        print(f"没能自动打开编辑器：{exc}")
+
+
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
-    title = re.sub(r"\s+", " ", args.title).strip()
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    interactive = args.interactive or (args.title is None and sys.stdin.isatty())
+    if args.title is None and not interactive:
+        parser.error("缺 --title；想一步步输入就用 --interactive，或者双击 new-post.bat")
+
+    if interactive:
+        print("\n=== 新建文章 ===")
+        raw_title = args.title or ask("标题")
+        if not raw_title.strip():
+            print("标题为空，退出。")
+            return 1
+        raw_tags = args.tags or ask("标签（逗号分隔，回车默认 折腾）", "折腾")
+    else:
+        raw_title = args.title or ""
+        raw_tags = args.tags
+
+    title = re.sub(r"\s+", " ", raw_title).strip()
     if not title:
         raise SystemExit("标题不能为空")
-    tags = parse_tags(args.tags)
-    label = tags[0] if tags else "折腾记录"
+    tags = parse_tags(raw_tags) or (["折腾"] if interactive else [])
+    label = tags[0] if tags else "折腾"
     dt = parse_date(args.date)
 
     slug = (args.slug or "").strip().strip("/")
@@ -675,7 +808,13 @@ def main(argv: list[str] | None = None) -> int:
     post_file = post_dir / "index.md"
 
     if not args.dry_run and post_file.exists():
-        raise SystemExit(f"文章已经存在，不覆盖：{post_file}")
+        if interactive and not args.force:
+            answer = ask(f"同名文章已存在：{post_file}\n继续覆盖（已有正文会被替换）？(y/N)")
+            if answer.lower() not in ("y", "yes"):
+                print("已取消。")
+                return 0
+        elif not args.force:
+            raise SystemExit(f"文章已经存在，不覆盖：{post_file}（要覆盖加 --force）")
 
     stamp = dt.strftime("%Y-%m-%d-%H%M")
     remote_path = f"{dt:%Y/%m}/{stamp}-cover.jpg"
@@ -687,7 +826,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         local_cover = Path(args.cover_out) if args.cover_out else Path(tmp) / f"{stamp}-cover.jpg"
         local_cover = local_cover.resolve()
-        make_cover(title, label, dt.strftime("%Y.%m.%d"), local_cover)
+        make_cover(title, label, dt.strftime("%Y.%m.%d"), local_cover, args.style)
         size = local_cover.stat().st_size
         print(f"封面已生成：{local_cover}（{size / 1024:.1f} KB）")
 
@@ -744,6 +883,10 @@ def main(argv: list[str] | None = None) -> int:
         post_file.write_text(front_matter, encoding="utf-8", newline="\n")
         print(f"文章已生成：{post_file}")
         print("状态：" + ("已发布" if args.publish else "草稿（写完把 draft 改为 false）"))
+        if interactive:
+            print("\n可以开始写了。写完记得跑 上传.bat。")
+            if not args.no_open:
+                open_editor(post_file)
         return 0
     finally:
         if tmp:
