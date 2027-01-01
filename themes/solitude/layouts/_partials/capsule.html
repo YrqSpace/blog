@@ -5,13 +5,13 @@
   <span class="music-progress-status" role="status" aria-live="polite"></span>
   {{/* 播放器库和歌单都由 /js/music-playlist.js 在用户第一次点击后按需加载，这里只放一个静态占位胶囊。 */}}
   <div class="music-capsule-placeholder" aria-hidden="true">
-    <span class="music-capsule-placeholder-cover"><i class="solitude fas fa-compact-disc" aria-hidden="true"></i></span>
+    <span class="music-capsule-placeholder-cover"><img src="/img/netease-music.png" alt="" width="30" height="30"></span>
     <span class="music-capsule-placeholder-text">
       <span class="music-capsule-placeholder-label" data-music-label="idle">{{ i18n "rightMenuMusicStart" }}</span>
       <span class="music-capsule-placeholder-label" data-music-label="loading">加载歌单…</span>
       <span class="music-capsule-placeholder-label" data-music-label="error">加载失败，点我重试</span>
     </span>
-    <span class="music-capsule-placeholder-play"><i class="solitude fas fa-play" aria-hidden="true"></i></span>
+    <span class="music-capsule-placeholder-play"><i class="solitude fas fa-pause" aria-hidden="true"></i></span>
     <span class="music-capsule-placeholder-spinner"><i class="solitude fas fa-circle-notch" aria-hidden="true"></i></span>
   </div>
   <div id="nav-music-hoverTips">
