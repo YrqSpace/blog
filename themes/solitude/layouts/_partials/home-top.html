@@ -13,8 +13,9 @@
         <div class="home-center-banner" data-mobile-loop="false">
           {{ range $index, $item := first 5 $items }}
             {{ $cover := $item.cover | default (index $cfg.post.default.cover 0) }}
+            {{ $img := partial "cover-responsive.html" $cover }}
             <a class="home-center-banner-item has-banner-cover{{ if eq $index 0 }} active{{ end }}" href="{{ $item.url | relURL }}" tabindex="{{ if eq $index 0 }}0{{ else }}-1{{ end }}" aria-hidden="{{ ne $index 0 }}" data-index="{{ $index }}" aria-label="{{ $item.title }}" data-color="{{ $item.color }}">
-              <div class="home-center-cover"><img class="home-center-cover-img nolazyload" src="{{ $cover | relURL }}" alt="" {{ if eq $index 0 }}fetchpriority="high"{{ end }} loading="{{ if eq $index 0 }}eager{{ else }}lazy{{ end }}" data-solitude-fallback="{{ index $cfg.post.default.cover 0 | relURL }}"></div>
+              <div class="home-center-cover"><img class="home-center-cover-img nolazyload" src="{{ $img.src }}"{{ with $img.srcset }} srcset="{{ . }}" sizes="(max-width: 768px) 100vw, 50vw" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='{{ $img.src }}';"{{ end }} alt="" width="1200" height="675" {{ if eq $index 0 }}fetchpriority="high" loading="eager"{{ else }}fetchpriority="low" loading="lazy" decoding="async"{{ end }} data-solitude-fallback="{{ index $cfg.post.default.cover 0 | relURL }}"></div>
               <div class="home-center-title">
                 <span class="home-center-title-link">{{ $item.title }}</span>
                 <div class="home-center-title-tag"><i class="solitude fas fa-star" aria-hidden="true"></i><span>{{ $item.label }}</span></div>
@@ -35,8 +36,9 @@
           <div class="home-center-list">
             {{ range $index, $item := first 5 $items }}
               {{ $cover := $item.cover | default (index $cfg.post.default.cover 0) }}
+              {{ $img := partial "cover-responsive.html" $cover }}
               <a class="home-center-item{{ if eq $index 0 }} active{{ end }}" href="{{ $item.url | relURL }}" data-index="{{ $index }}" aria-current="{{ eq $index 0 }}">
-                <span class="home-center-item-icon"><img class="nolazyload" src="{{ $cover | relURL }}" alt="" loading="lazy"></span>
+                <span class="home-center-item-icon"><img class="nolazyload" src="{{ $img.src }}"{{ with $img.srcset }} srcset="{{ . }}" sizes="44px" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='{{ $img.src }}';"{{ end }} alt="" width="1200" height="675" fetchpriority="low" loading="lazy" decoding="async"></span>
                 <span class="home-center-item-title">{{ $item.title }}</span>
               </a>
             {{ end }}

@@ -472,6 +472,21 @@ def make_cover(title: str, label: str, date_text: str, out_path: Path, style: st
     return make_cover_paper(title, label, date_text, out_path)
 
 
+def make_cover_variants(original: Path) -> list[Path]:
+    """首页用 srcset 加载 480/800/1200 宽的 WebP；原 JPG 保留给文章封面和 OG。"""
+    outputs: list[Path] = []
+    with Image.open(original) as image:
+        source = image.convert("RGB")
+        for width, quality in ((480, 82), (800, 84), (1200, 86)):
+            height = round(source.height * width / source.width)
+            out = original.with_name(f"{original.stem}-{width}.webp")
+            source.resize((width, height), Image.Resampling.LANCZOS).save(
+                out, "WEBP", quality=quality, method=6
+            )
+            outputs.append(out)
+    return outputs
+
+
 def draw_tracked_right(draw, right: float, y: float, text: str, font, fill, tracking: float) -> None:
     x = right - tracked_width(text, font, tracking)
     draw_tracked(draw, x, y, text, font, fill, tracking)
@@ -518,35 +533,36 @@ def api_get(url: str, token: str | None = None, timeout: int = 20) -> tuple[int,
         raise RuntimeError(f"连不上 GitHub：{exc.reason}") from exc
 
 
-def upload_with_api(local: Path, remote_path: str, message: str, repo: str, branch: str, token: str) -> None:
-    payload = {
-        "message": message,
-        "content": base64.b64encode(local.read_bytes()).decode("ascii"),
-        "branch": branch,
-    }
-    url = f"https://api.github.com/repos/{repo}/contents/{quote(remote_path)}"
-    headers = {
-        "User-Agent": "TinkerLog-new-post",
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "Authorization": f"Bearer {token}",
-        "Content-Type": "application/json",
-    }
-    req = Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="PUT")
-    try:
-        with urlopen(req, timeout=45) as resp:
-            if resp.status not in (200, 201):
-                raise RuntimeError(f"GitHub API 返回 {resp.status}")
-            status = resp.status
-            body = resp.read()
-    except HTTPError as exc:
-        detail = exc.read().decode("utf-8", "replace")
-        raise RuntimeError(f"图床上传失败（HTTP {exc.code}）：{detail[:300]}") from exc
-    if status not in (200, 201):
-        raise RuntimeError(f"图床上传返回异常：{status} {body[:200]!r}")
+def upload_with_api(files: list[tuple[Path, str]], message: str, repo: str, branch: str, token: str) -> None:
+    for local, remote_path in files:
+        payload = {
+            "message": message,
+            "content": base64.b64encode(local.read_bytes()).decode("ascii"),
+            "branch": branch,
+        }
+        url = f"https://api.github.com/repos/{repo}/contents/{quote(remote_path)}"
+        headers = {
+            "User-Agent": "TinkerLog-new-post",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        }
+        req = Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers, method="PUT")
+        try:
+            with urlopen(req, timeout=45) as resp:
+                if resp.status not in (200, 201):
+                    raise RuntimeError(f"GitHub API 返回 {resp.status}")
+                status = resp.status
+                body = resp.read()
+        except HTTPError as exc:
+            detail = exc.read().decode("utf-8", "replace")
+            raise RuntimeError(f"图床上传失败（{remote_path}，HTTP {exc.code}）：{detail[:300]}") from exc
+        if status not in (200, 201):
+            raise RuntimeError(f"图床上传返回异常：{remote_path} {status} {body[:200]!r}")
 
 
-def upload_with_git(local: Path, remote_path: str, message: str, repo: str, branch: str) -> None:
+def upload_with_git(files: list[tuple[Path, str]], message: str, repo: str, branch: str) -> None:
     """推一张图到图床，不依赖 PAT；走本机现有的 SSH key。
 
     优先用旁边的本地克隆（TINK_IMAGE_DIR，默认 ../hugo-pic-bed）；没有才临时浅克隆。
@@ -557,17 +573,17 @@ def upload_with_git(local: Path, remote_path: str, message: str, repo: str, bran
         inside = run_git(["-C", str(local_bed), "rev-parse", "--is-inside-work-tree"])
         remote = run_git(["-C", str(local_bed), "remote", "get-url", "origin"])
         if inside.stdout.strip() == "true" and repo.lower() in remote.stdout.strip().lower():
-            _push_from_checkout(local_bed, local, remote_path, message, branch)
+            _push_from_checkout(local_bed, files, message, branch)
             return
     with tempfile.TemporaryDirectory(prefix="tink-pic-bed-", ignore_cleanup_errors=True) as tmp:
         run_git(["clone", "--depth", "1", "--branch", branch, "--single-branch", git_url, tmp])
-        _push_from_checkout(Path(tmp), local, remote_path, message, branch)
+        _push_from_checkout(Path(tmp), files, message, branch)
 
 
-def _push_from_checkout(checkout: Path, local: Path, remote_path: str, message: str, branch: str) -> None:
-    dest = checkout / remote_path
-    if dest.exists():
-        raise RuntimeError("图床里已经有同名封面，换一分钟再生成（或手动确认是否覆盖）")
+def _push_from_checkout(checkout: Path, files: list[tuple[Path, str]], message: str, branch: str) -> None:
+    for _, remote_path in files:
+        if (checkout / remote_path).exists():
+            raise RuntimeError(f"图床里已经有同名封面：{remote_path}（换一分钟再生成）")
     status = run_git(["-C", str(checkout), "status", "--porcelain"])
     if not status.stdout.strip():
         # 本地是干净的才同步远端；同步失败不拦上传，最后 push 会给出真实的错误。
@@ -580,9 +596,11 @@ def _push_from_checkout(checkout: Path, local: Path, remote_path: str, message: 
         )
         if pull.returncode != 0:
             print("提示：图床本地克隆没能 fast-forward，继续尝试直接推送。", file=sys.stderr)
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(local, dest)
-    run_git(["-C", str(checkout), "add", "--", remote_path])
+    for local, remote_path in files:
+        dest = checkout / remote_path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(local, dest)
+    run_git(["-C", str(checkout), "add", "--", *[remote_path for _, remote_path in files]])
     run_git(["-C", str(checkout), "commit", "-m", message])
     run_git(["-C", str(checkout), "push", "origin", branch])
 
@@ -827,8 +845,12 @@ def main(argv: list[str] | None = None) -> int:
         local_cover = Path(args.cover_out) if args.cover_out else Path(tmp) / f"{stamp}-cover.jpg"
         local_cover = local_cover.resolve()
         make_cover(title, label, dt.strftime("%Y.%m.%d"), local_cover, args.style)
+        variants = make_cover_variants(local_cover)
+        upload_files = [(local_cover, remote_path)] + [
+            (variant, f"{dt:%Y/%m}/{variant.name}") for variant in variants
+        ]
         size = local_cover.stat().st_size
-        print(f"封面已生成：{local_cover}（{size / 1024:.1f} KB）")
+        print(f"封面已生成：{local_cover}（{size / 1024:.1f} KB，另附 3 个 WebP 缩略图）")
 
         if args.dry_run:
             print("dry-run：没有上传，也没有写文章。")
@@ -843,28 +865,32 @@ def main(argv: list[str] | None = None) -> int:
             if mode == "token":
                 if not token:
                     raise RuntimeError("用了 --api token，但没有设置 GITHUB_TOKEN")
-                upload_with_api(local_cover, remote_path, message, args.image_repo, args.image_branch, token)
+                upload_with_api(upload_files, message, args.image_repo, args.image_branch, token)
             else:
                 print("正在通过 git 推送封面到图床…")
-                upload_with_git(local_cover, remote_path, message, args.image_repo, args.image_branch)
+                upload_with_git(upload_files, message, args.image_repo, args.image_branch)
         except RuntimeError as exc:
             raise SystemExit(f"[上传失败] {exc}") from exc
         print(f"已上传：{cover_url}")
 
         try:
-            verify_image_in_repo(remote_path, args.image_repo, args.image_branch, size, token)
-            print("已确认图片进入图床仓库，大小一致。")
+            for index, (local_file, remote_file) in enumerate(upload_files):
+                verify_image_in_repo(
+                    remote_file, args.image_repo, args.image_branch, local_file.stat().st_size, token
+                )
+            print("已确认原图和 3 个 WebP 缩略图都进入图床仓库，大小一致。")
             if not args.no_verify:
                 if args.verify_delay > 0:
                     print(f"等 {args.verify_delay:g} 秒让 CDN 跟上，再校验公开域名…")
-                verify_public_url(
-                    args.image_base_url.rstrip("/"),
-                    remote_path,
-                    size,
-                    args.verify_timeout,
-                    args.verify_delay,
-                )
-                print("线上图片可访问，大小一致。")
+                for index, (local_file, remote_file) in enumerate(upload_files):
+                    verify_public_url(
+                        args.image_base_url.rstrip("/"),
+                        remote_file,
+                        local_file.stat().st_size,
+                        args.verify_timeout,
+                        args.verify_delay if index == 0 else 0,
+                    )
+                print("原图和缩略图的线上地址都可访问，大小一致。")
         except RuntimeError as exc:
             raise SystemExit(
                 f"[校验失败] {exc}\n图片已推到仓库，但文章没有写入，避免写进失效封面。"

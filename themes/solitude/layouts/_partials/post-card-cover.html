@@ -1,7 +1,9 @@
+{{ $priority := .priority | default false }}
 {{ with .cover }}
+  {{ $img := partial "cover-responsive.html" . }}
   <div class="post_cover">
     <a href="{{ $.post.RelPermalink }}" title="{{ $.post.Title }}" aria-label="{{ $.post.Title }}">
-      <img class="post_bg" src="{{ . | relURL }}" alt="{{ $.post.Title }}" loading="lazy">
+      <img class="post_bg" src="{{ $img.src }}"{{ with $img.srcset }} srcset="{{ . }}" sizes="(max-width: 768px) calc(100vw - 42px), 480px" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='{{ $img.src }}';"{{ end }} alt="{{ $.post.Title }}" width="1200" height="675"{{ if $priority }} fetchpriority="high" loading="eager"{{ else }} fetchpriority="low" loading="lazy" decoding="async"{{ end }}>
     </a>
   </div>
 {{ end }}
