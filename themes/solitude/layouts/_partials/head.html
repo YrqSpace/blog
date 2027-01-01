@@ -25,7 +25,7 @@
 {{ if $cfg.katex.enable }}<link rel="stylesheet" href="{{ $cfg.cdn.katex_css }}">{{ end }}
 {{ if eq $cfg.lightbox "fancybox" }}<link rel="stylesheet" href="{{ $cfg.cdn.fancyapps_css }}">{{ end }}
 {{ if and $cfg.search.enable (eq $cfg.search.type "algolia") }}<link rel="stylesheet" href="{{ $cfg.cdn.instantsearch_css }}">{{ end }}
-{{ if or $cfg.capsule.enable $cfg.music.enable }}<link rel="stylesheet" href="{{ $cfg.cdn.aplayer_css }}">{{ end }}
+{{ if $cfg.music.enable }}<link rel="stylesheet" href="{{ $cfg.cdn.aplayer_css }}">{{ end }}
 {{ partial "styles.html" . }}
 {{ partial "config.html" . }}
 {{ range $cfg.verify_site }}{{ . | safeHTML }}{{ end }}

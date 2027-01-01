@@ -139,14 +139,12 @@ params:
       commentBarrage: false
     extends:
       body:
-        - '<script defer src="/js/music-playlist.js?v=1"></script>'
+        - '<script defer src="/js/music-playlist.js?v=2"></script>'
       head:
         - '<script defer src="/js/topbar.min.js"></script>'
         - '<script defer src="/js/topbar-init.js?v=2"></script>'
         - '<script defer src="/js/welcome.js"></script>'
         - '<script defer src="/js/cookie-notice.js"></script>'
-        - '<script defer src="/js/particles.min.js"></script>'
-        - '<script defer src="/js/particles-init.js"></script>'
         - '<script defer src="/js/fish.js"></script>'
         - '<script defer src="/js/holiday-eggs.js"></script>'
         - '<link rel="stylesheet" href="/css/tink-ad-prank.css?v=2" media="print" onload="this.media=''all''">'

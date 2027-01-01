@@ -1215,6 +1215,158 @@
 }
 
 /* ============================================================
+   Global music capsule: lazy-load placeholder
+   播放器脚本与歌单在首次点击后才加载，点击前只显示这个静态胶囊。
+   ============================================================ */
+#nav-music .music-capsule-placeholder {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  gap: 10px;
+  height: 46px;
+  padding: 8px 14px 8px 8px;
+  color: var(--efu-fontcolor);
+  background: linear-gradient(to bottom, var(--efu-maskbg), var(--efu-maskbgdeep));
+  border: var(--style-border);
+  border-radius: 60px;
+  box-shadow: var(--efu-shadow-glass-inset);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  transition: background 0.28s, border-color 0.28s, color 0.28s, box-shadow 0.28s;
+}
+
+#nav-music[data-music-state="ready"] .music-capsule-placeholder {
+  display: none;
+}
+
+/* 就绪前不显示 APlayer 的控制浮层，整颗胶囊只负责触发加载 */
+#nav-music:not([data-music-state="ready"]) #nav-music-hoverTips {
+  display: none;
+}
+
+#nav-music[data-music-state="loading"] .music-capsule-hitarea {
+  cursor: progress;
+}
+
+#nav-music .music-capsule-placeholder-cover {
+  display: inline-flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  color: var(--efu-white);
+  background: var(--efu-music);
+  border: var(--style-border-always);
+  border-radius: 40px;
+  font-size: 13px;
+  line-height: 1;
+  transition: color 0.28s, background 0.28s, border-color 0.28s;
+}
+
+#nav-music .music-capsule-placeholder-text {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  height: 30px;
+}
+
+#nav-music .music-capsule-placeholder-label {
+  display: none;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 30px;
+  white-space: nowrap;
+}
+
+#nav-music[data-music-state="idle"] .music-capsule-placeholder-label[data-music-label="idle"],
+#nav-music[data-music-state="loading"] .music-capsule-placeholder-label[data-music-label="loading"],
+#nav-music[data-music-state="error"] .music-capsule-placeholder-label[data-music-label="error"] {
+  display: inline;
+}
+
+#nav-music .music-capsule-placeholder-play {
+  display: inline-flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--efu-white);
+  background: color-mix(in srgb, var(--efu-music) 82%, transparent);
+  border-radius: 50%;
+  font-size: 10px;
+  line-height: 1;
+  transition: background 0.28s;
+}
+
+#nav-music .music-capsule-placeholder-play i {
+  margin-left: 1px;
+}
+
+#nav-music .music-capsule-placeholder-spinner {
+  display: none;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--efu-main);
+  font-size: 16px;
+  line-height: 1;
+}
+
+#nav-music[data-music-state="loading"] .music-capsule-placeholder-play {
+  display: none;
+}
+
+#nav-music[data-music-state="loading"] .music-capsule-placeholder-spinner {
+  display: inline-flex;
+}
+
+#nav-music[data-music-state="loading"] .music-capsule-placeholder-spinner i {
+  animation: musicCapsuleSpin 0.9s linear infinite;
+}
+
+#nav-music[data-music-state="idle"]:hover .music-capsule-placeholder,
+#nav-music[data-music-state="error"]:hover .music-capsule-placeholder {
+  color: var(--efu-white);
+  background: color-mix(in srgb, var(--efu-music) 78%, transparent);
+  border-color: var(--efu-music);
+}
+
+#nav-music[data-music-state="idle"]:hover .music-capsule-placeholder-cover,
+#nav-music[data-music-state="error"]:hover .music-capsule-placeholder-cover {
+  color: var(--efu-music);
+  background: var(--efu-white);
+  border-color: var(--efu-card-bg);
+}
+
+#nav-music[data-music-state="idle"]:hover .music-capsule-placeholder-play,
+#nav-music[data-music-state="error"]:hover .music-capsule-placeholder-play {
+  background: color-mix(in srgb, var(--efu-white) 22%, transparent);
+}
+
+@keyframes musicCapsuleSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nav-music .music-capsule-placeholder,
+  #nav-music .music-capsule-placeholder-cover,
+  #nav-music .music-capsule-placeholder-play {
+    transition: none;
+  }
+
+  #nav-music[data-music-state="loading"] .music-capsule-placeholder-spinner i {
+    animation: none;
+  }
+}
+
+/* ============================================================
    Mobile sidebar menu: consistent, touch-friendly items
    ============================================================ */
 @media screen and (max-width: 768px) {

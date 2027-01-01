@@ -1,8 +1,19 @@
 {{ $cfg := site.Params.solitude.capsule }}
-<div id="nav-music">
+<div id="nav-music" data-music-state="idle">
   <button class="music-capsule-hitarea" type="button" data-solitude-action="handleMusicClick" data-solitude-event="true" aria-keyshortcuts="ArrowLeft ArrowRight Home End" aria-label="{{ i18n "rightMenuMusicStart" }}" title="{{ i18n "rightMenuMusicStart" }}"></button>
   <output class="music-progress-tooltip" aria-hidden="true">0:00 / 0:00</output>
   <span class="music-progress-status" role="status" aria-live="polite"></span>
+  {{/* 播放器库和歌单都由 /js/music-playlist.js 在用户第一次点击后按需加载，这里只放一个静态占位胶囊。 */}}
+  <div class="music-capsule-placeholder" aria-hidden="true">
+    <span class="music-capsule-placeholder-cover"><i class="solitude fas fa-compact-disc" aria-hidden="true"></i></span>
+    <span class="music-capsule-placeholder-text">
+      <span class="music-capsule-placeholder-label" data-music-label="idle">{{ i18n "rightMenuMusicStart" }}</span>
+      <span class="music-capsule-placeholder-label" data-music-label="loading">加载歌单…</span>
+      <span class="music-capsule-placeholder-label" data-music-label="error">加载失败，点我重试</span>
+    </span>
+    <span class="music-capsule-placeholder-play"><i class="solitude fas fa-play" aria-hidden="true"></i></span>
+    <span class="music-capsule-placeholder-spinner"><i class="solitude fas fa-circle-notch" aria-hidden="true"></i></span>
+  </div>
   <div id="nav-music-hoverTips">
     <button class="music-control-btn" id="music-prev" type="button" data-solitude-action="musicSkipBack" data-solitude-stop="true" aria-label="{{ i18n "rightMenuMusicBack" }}" title="{{ i18n "rightMenuMusicBack" }}"><i class="solitude fas fa-backward-step" aria-hidden="true"></i></button>
     <button class="music-control-btn" id="music-pause" type="button" data-solitude-action="musicToggle" data-solitude-stop="true" aria-label="{{ i18n "rightMenuMusicStop" }}" title="{{ i18n "rightMenuMusicStop" }}"><i class="solitude fas fa-pause" aria-hidden="true"></i></button>
@@ -10,7 +21,6 @@
     <button class="music-control-btn" id="music-next" type="button" data-solitude-action="musicSkipForward" data-solitude-stop="true" aria-label="{{ i18n "rightMenuMusicForward" }}" title="{{ i18n "rightMenuMusicForward" }}"><i class="solitude fas fa-forward-step" aria-hidden="true"></i></button>
     <button class="music-control-btn music-list-toggle" id="music-list-toggle" type="button" aria-label="歌曲列表" title="歌曲列表" aria-expanded="false" aria-controls="music-playlist"><i class="solitude fas fa-list-ul" aria-hidden="true"></i></button>
   </div>
-  <meting-js id="{{ $cfg.id }}" server="{{ $cfg.server }}" type="{{ $cfg.type }}" mutex="true" volume="{{ $cfg.volume }}" preload="none" theme="var(--efu-main)" data-lrctype="0" order="random"></meting-js>
   <div class="music-playlist" id="music-playlist" role="region" aria-label="歌曲列表" hidden>
     <div class="music-playlist-header">
       <span class="music-playlist-heading"><i class="solitude fas fa-list-ul" aria-hidden="true"></i>播放列表</span>
