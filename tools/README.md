@@ -1,11 +1,11 @@
-# 新建文章：双击 bat，和旧版差不多
+# 新建文章：双击 bat，封面用墨蓝版
 
 双击工作区根目录的 `new-post.bat`，会依次问：
 
 1. **标题**
 2. **标签**（逗号分隔，回车默认 `折腾`）
 
-然后自动生成旧版那种纸感封面 → 推到图床 → 写 `content/posts/标题/index.md` 的 front matter → 用 VS Code 打开（没装就打开记事本）。写完跑 `上传.bat` 就行。
+然后自动生成封面 → 推到图床 → 写 `content/posts/标题/index.md` 的 front matter → 用 VS Code 打开（没装就打开记事本）。写完跑 `上传.bat` 就行。
 
 ## 安装
 
@@ -13,19 +13,17 @@
 py -m pip install -r tools/requirements.txt
 ```
 
-需要 Pillow；装了 `jieba` 标题会按中文词换行，没装则退回逐字换行。字体优先用系统的微软雅黑粗体/常规体，找不到时退回 Noto Sans SC（可用 `TINK_FONT` 指定）。
+需要 Pillow；装了 `jieba` 标题会按中文词换行，没装则退回逐字换行。
 
 ## 封面
 
-默认 `--style paper`：和旧 `new-post.ps1` 几乎一样的米白纸底、左侧 16px 深竖条、`Tinker Log / 折腾记录`、深色粗体大标题、赭色强调线、底部标签和日期。仍然是 1200×675 JPG，88px 起自动缩字号、最多三行；区别是中文标题用 jieba 按词换行，不会把“反馈”“脚本”这种词从中间切开。
+默认 `--style ink`：第一次生成的那版，墨蓝底、米白大字、暖橙细线，右侧低透明度年轮，左上偏冷、右下偏暖。浅色页面上是一张稳重的深色卡片，深色页面上也不会像亮色纸封面那样跳出来，所以深浅色都更和谐。1200×675 JPG，标题自动缩字号并按中文词换行。
 
-之前那版墨蓝底反色封面还保留着，加 `--style ink` 即可：
+旧 `new-post.ps1` 的米白纸感封面没删，想怀旧可以加 `--style paper`：
 
 ```powershell
-py tools/new-post.py --title "标题" --style ink --dry-run --cover-out preview.jpg
+py tools/new-post.py --title "标题" --style paper --dry-run --cover-out preview.jpg
 ```
-
-`paper` 更像旧封面，在浅色主题里最自然；`ink` 在深色主题里更融。
 
 ## 命令行用法
 

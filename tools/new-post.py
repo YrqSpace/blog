@@ -2,7 +2,7 @@
 """新建 TinkerLog 文章：front matter + 封面生成 + 封面上传图床。
 
 最省事：双击工作区根目录的 new-post.bat，按提示输入标题和标签，写完自动打开编辑器。
-默认封面沿用之前 new-post.ps1 的纸感编辑风；想要反色的墨蓝版可以加 --style ink。
+默认封面是第一次生成的那版墨蓝底 + 米白大字 + 暖橙年轮；旧版纸感可以加 --style paper。
 
 用法示例：
     py tools/new-post.py --title "把博客封面换成脚本生成" ^
@@ -466,7 +466,7 @@ def make_cover_ink(title: str, label: str, date_text: str, out_path: Path) -> Pa
     return out_path
 
 
-def make_cover(title: str, label: str, date_text: str, out_path: Path, style: str = "paper") -> Path:
+def make_cover(title: str, label: str, date_text: str, out_path: Path, style: str = "ink") -> Path:
     if style == "ink":
         return make_cover_ink(title, label, date_text, out_path)
     return make_cover_paper(title, label, date_text, out_path)
@@ -713,7 +713,7 @@ def parse_date(raw: str | None) -> datetime:
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        description="生成 Hugo 文章（YAML front matter + 封面），并把封面推到图床。默认封面是旧版的纸感编辑风。",
+        description="生成 Hugo 文章（YAML front matter + 封面），并把封面推到图床。默认封面是墨蓝底、米白大字、暖橙年轮的版本。",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "双击根目录的 new-post.bat 会进入交互模式（问标题和标签，生成后打开编辑器）。\n"
@@ -721,7 +721,7 @@ def build_parser() -> argparse.ArgumentParser:
             "  py tools/new-post.py --title \"把博客封面换成脚本生成\" --slug script-cover "
             "--tags \"Hugo,封面,折腾\"\n"
             "  py tools/new-post.py --title \"标题\" --dry-run --cover-out preview.jpg\n"
-            "  py tools/new-post.py --title \"标题\" --style ink\n"
+            "  py tools/new-post.py --title \"标题\" --style paper\n"
             "  py tools/new-post.py --title \"已经写完的文章\" --slug done --publish\n\n"
             "上传：默认推到旁边的本地图床克隆 ../hugo-pic-bed（git + SSH）；\n"
             "设了 GITHUB_TOKEN 则走 GitHub Contents API，可用 --api 强制方式。\n"
@@ -729,7 +729,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--title", help="文章标题；不带参数或加 --interactive 时会提问")
     p.add_argument("-i", "--interactive", action="store_true", help="像旧版 new-post.ps1 一样，提示输入标题/标签，生成后打开编辑器")
-    p.add_argument("--style", choices=("paper", "ink"), default="paper", help="封面样式：paper=旧版纸感（默认），ink=墨蓝反色版")
+    p.add_argument("--style", choices=("paper", "ink"), default="ink", help="封面样式：ink=墨蓝米白版（默认），paper=旧版纸感")
     p.add_argument("--slug", help="URL 里的英文 slug；不写就尽量从标题提取，提不出用日期")
     p.add_argument("--description", "--desc", dest="description", default="", help="文章摘要，可空")
     p.add_argument("--tags", default="", help="标签，用逗号分隔，例如：Hugo,折腾,封面")
