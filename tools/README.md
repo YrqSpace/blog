@@ -64,3 +64,7 @@ py tools/subset-fontawesome.py
 ```
 
 然后把 `hugo.yaml` 中 `cdn.fontawesome` 的 `?v=` 版本号改一下，避免浏览器继续用旧 CSS。脚本遇到不认识的 `fa-*` 类会直接报错，不会悄悄漏图标；生成结果和 `LICENSE.txt` 一起提交。首次运行需要联网下载 FontAwesome Free 7.3.0 的原始 CSS 和字体，缓存在 `tools/.previews/fa-subset/`（本地忽略）。
+
+## 前端脚本打包
+
+页头小脚本由主题的 `_partials/custom-bundles.html` 在 Hugo 构建时合并并指纹化：`static/js/` 下的 `topbar.min.js`、`topbar-init.js`、`welcome.js`、`cookie-notice.js` 合成 `site-core`；`fish.js`、`holiday-eggs.js`、`tink-ad-prank.js` 合成 `site-effects`，页面加载后空闲/首次交互时才拉取。`tink-auth` 前端源码在 `assets/js/site-auth/`（`tink-auth.js` 从 `tink-auth/public/assets/` 同步，`entry.js` 是入口），由 `js.Build` 合成一个 module。更新对应脚本后按正常构建流程提交即可，不需要手动改版本号。

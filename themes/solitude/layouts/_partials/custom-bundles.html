@@ -1,0 +1,52 @@
+{{- /* Bundle small site scripts once at build time instead of loading them one by one. */ -}}
+{{- $coreFiles := slice "topbar.min.js" "topbar-init.js" "welcome.js" "cookie-notice.js" -}}
+{{- $coreParts := slice -}}
+{{- range $i, $file := $coreFiles -}}
+  {{- $code := os.ReadFile (printf "static/js/%s" $file) -}}
+  {{- $wrapped := printf "/* %s */\n(function(){\n%s\n})();\n" $file $code -}}
+  {{- $coreParts = $coreParts | append (resources.FromString (printf "js/_custom/core-%d.js" $i) $wrapped) -}}
+{{- end -}}
+{{- $core := $coreParts | resources.Concat "js/site-core.js" | minify | fingerprint -}}
+<script defer src="{{ $core.RelPermalink }}" integrity="{{ $core.Data.Integrity }}" crossorigin="anonymous"></script>
+
+{{- $effectFiles := slice "fish.js" "holiday-eggs.js" "tink-ad-prank.js" -}}
+{{- $effectParts := slice -}}
+{{- range $i, $file := $effectFiles -}}
+  {{- $code := os.ReadFile (printf "static/js/%s" $file) -}}
+  {{- $wrapped := printf "/* %s */\n(function(){\n%s\n})();\n" $file $code -}}
+  {{- $effectParts = $effectParts | append (resources.FromString (printf "js/_custom/effects-%d.js" $i) $wrapped) -}}
+{{- end -}}
+{{- $effects := $effectParts | resources.Concat "js/site-effects.js" | minify | fingerprint -}}
+<script>
+(() => {
+  const src = {{ $effects.RelPermalink | jsonify | safeJS }};
+  const integrity = {{ $effects.Data.Integrity | jsonify | safeJS }};
+  let loading = false;
+  const load = () => {
+    if (loading) return;
+    loading = true;
+    const script = document.createElement("script");
+    script.src = src;
+    script.defer = true;
+    if (integrity) {
+      script.integrity = integrity;
+      script.crossOrigin = "anonymous";
+    }
+    document.body.appendChild(script);
+  };
+  const schedule = () => {
+    if ("requestIdleCallback" in window) window.requestIdleCallback(load, { timeout: 2500 });
+    else window.setTimeout(load, 1200);
+  };
+  if (document.readyState === "complete") schedule();
+  else window.addEventListener("load", schedule, { once: true });
+  ["pointerdown", "keydown", "touchstart", "scroll"].forEach((event) => {
+    window.addEventListener(event, load, { once: true, passive: true });
+  });
+})();
+</script>
+
+{{- with resources.Get "js/site-auth/entry.js" -}}
+  {{- $auth := . | js.Build (dict "format" "esm" "target" "es2020" "minify" true "targetPath" "js/site-auth.js") | fingerprint -}}
+<script type="module" src="{{ $auth.RelPermalink }}" integrity="{{ $auth.Data.Integrity }}" crossorigin="anonymous"></script>
+{{- end -}}
