@@ -63,6 +63,12 @@
         "description": "lcrworld的个人博客，分享文章，记录日常",
         "link": "https://lcrworld.xyz/",
         "avatar": "https://lcrworld.xyz/default-avatar.jpeg"
+      },
+      {
+        "name": "龙星划空",
+        "description": "https://blog.furryawa.com/images/atiq.png",
+        "link": "https://blog.furryawa.com/",
+        "avatar": "https://lcrworld.xyz/default-avatar.jpeg"
       }
     ]
   }
