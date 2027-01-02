@@ -78,6 +78,7 @@ params:
   solitude:
     katex:
       enable: false
+    typeit: false
     cdn:
       # 本地 FontAwesome 子集，由 tools/subset-fontawesome.py 生成；增删图标后重跑并更新 ?v=
       fontawesome: /fonts/fontawesome/fontawesome-subset.css
@@ -146,6 +147,7 @@ params:
       head:
         - '<link rel="preload" href="/fonts/fontawesome/fa-solid-900-subset.woff2" as="font" type="font/woff2" crossorigin>'
         - '<link rel="preconnect" href="https://api.tink.kz.ci" crossorigin>'
+        - '<link rel="preconnect" href="https://image.tinkerlog.dpdns.org" crossorigin>'
         - '<link rel="dns-prefetch" href="https://ipinfo.io">'
         - '<link rel="dns-prefetch" href="https://get.geojs.io">'
         - '<link rel="stylesheet" href="/css/tink-ad-prank.css?v=2" media="print" onload="this.media=''all''">'
