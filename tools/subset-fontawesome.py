@@ -106,7 +106,7 @@ SCAN_EXCLUDE_SUFFIXES = (
     ".zip",
 )
 
-TOKEN_RE = re.compile(r"(?<![A-Za-z0-9_-])fa-([a-z0-9-]+)(?![A-Za-z0-9_-])")
+TOKEN_RE = re.compile(r"(?<![A-Za-z0-9_/.-])fa-([a-z0-9-]+)(?![A-Za-z0-9_.-])")
 STYLE_RE = re.compile(r"(?<![A-Za-z0-9_-])(fas|far|fab|fa-solid|fa-regular|fa-brands)(?![A-Za-z0-9_-])")
 
 
@@ -399,13 +399,13 @@ def main() -> None:
         face_rules.append(
             "@font-face{"
             f'font-family:"{spec["family"]}";font-style:normal;font-weight:{spec["weight"]};'
-            f'font-display:block;src:url("{spec["output"]}") format("woff2")'
+            f'font-display:swap;src:url("{spec["output"]}") format("woff2")'
             "}"
         )
     if "solid" in codepoints_by_style:
         face_rules.append(
             "@font-face{"
-            f'font-family:"FontAwesome";font-display:block;'
+            f'font-family:"FontAwesome";font-display:swap;'
             f'src:url("{FONTS["solid"]["output"]}") format("woff2")'
             "}"
         )

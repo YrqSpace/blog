@@ -104,7 +104,7 @@
 .fas{--fa-style:900}
 .fa-classic,.fas{--fa-family:var(--fa-family-classic)}
 .fa-solid{--fa-style:900}
-@font-face{font-family:"Font Awesome 7 Brands";font-style:normal;font-weight:400;font-display:block;src:url("fa-brands-400-subset.woff2") format("woff2")}
-@font-face{font-family:"Font Awesome 7 Free";font-style:normal;font-weight:400;font-display:block;src:url("fa-regular-400-subset.woff2") format("woff2")}
-@font-face{font-family:"Font Awesome 7 Free";font-style:normal;font-weight:900;font-display:block;src:url("fa-solid-900-subset.woff2") format("woff2")}
-@font-face{font-family:"FontAwesome";font-display:block;src:url("fa-solid-900-subset.woff2") format("woff2")}
+@font-face{font-family:"Font Awesome 7 Brands";font-style:normal;font-weight:400;font-display:swap;src:url("fa-brands-400-subset.woff2") format("woff2")}
+@font-face{font-family:"Font Awesome 7 Free";font-style:normal;font-weight:400;font-display:swap;src:url("fa-regular-400-subset.woff2") format("woff2")}
+@font-face{font-family:"Font Awesome 7 Free";font-style:normal;font-weight:900;font-display:swap;src:url("fa-solid-900-subset.woff2") format("woff2")}
+@font-face{font-family:"FontAwesome";font-display:swap;src:url("fa-solid-900-subset.woff2") format("woff2")}
