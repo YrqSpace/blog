@@ -399,14 +399,14 @@ def main() -> None:
         face_rules.append(
             "@font-face{"
             f'font-family:"{spec["family"]}";font-style:normal;font-weight:{spec["weight"]};'
-            f'font-display:swap;src:url("{spec["output"]}") format("woff2")'
+            f'font-display:swap;src:url("/fonts/fontawesome/{spec["output"]}") format("woff2")'
             "}"
         )
     if "solid" in codepoints_by_style:
         face_rules.append(
             "@font-face{"
             f'font-family:"FontAwesome";font-display:swap;'
-            f'src:url("{FONTS["solid"]["output"]}") format("woff2")'
+            f'src:url("/fonts/fontawesome/{FONTS["solid"]["output"]}") format("woff2")'
             "}"
         )
     css_parts.extend(rule + "\n" for rule in face_rules)

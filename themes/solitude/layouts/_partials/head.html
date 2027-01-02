@@ -21,7 +21,7 @@
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $pageTitle }} | {{ site.Title }}{{ end }}</title>
 {{ partial "pwa.html" . }}
 {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="{{ .MediaType.Type }}" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}
-<link rel="stylesheet" href="{{ $cfg.cdn.fontawesome }}">
+{{ if hasPrefix $cfg.cdn.fontawesome "/fonts/fontawesome/" }}<style>{{ (os.ReadFile "static/fonts/fontawesome/fontawesome-subset.css") | safeCSS }}</style>{{ else }}<link rel="stylesheet" href="{{ $cfg.cdn.fontawesome }}">{{ end }}
 {{ if $cfg.katex.enable }}<link rel="stylesheet" href="{{ $cfg.cdn.katex_css }}">{{ end }}
 {{ if and $cfg.search.enable (eq $cfg.search.type "algolia") }}<link rel="stylesheet" href="{{ $cfg.cdn.instantsearch_css }}">{{ end }}
 {{ if $cfg.music.enable }}<link rel="stylesheet" href="{{ $cfg.cdn.aplayer_css }}">{{ end }}
@@ -29,3 +29,4 @@
 {{ partial "config.html" . }}
 {{ range $cfg.verify_site }}{{ . | safeHTML }}{{ end }}
 {{ range $cfg.extends.head }}{{ . | safeHTML }}{{ end }}
+{{ if fileExists "static/css/tink-auth.css" }}<style>{{ (os.ReadFile "static/css/tink-auth.css") | safeCSS }}</style>{{ end }}

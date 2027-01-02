@@ -63,7 +63,7 @@ py -m pip install -r tools/requirements.txt
 py tools/subset-fontawesome.py
 ```
 
-然后把 `hugo.yaml` 中 `cdn.fontawesome` 的 `?v=` 版本号改一下，避免浏览器继续用旧 CSS。脚本遇到不认识的 `fa-*` 类会直接报错，不会悄悄漏图标；生成结果和 `LICENSE.txt` 一起提交。首次运行需要联网下载 FontAwesome Free 7.3.0 的原始 CSS 和字体，缓存在 `tools/.previews/fa-subset/`（本地忽略）。
+生成的 CSS 会在构建时由主题内联进页面，字体用绝对路径引用，不需要手动改版本号。脚本遇到不认识的 `fa-*` 类会直接报错，不会悄悄漏图标；生成结果和 `LICENSE.txt` 一起提交。首次运行需要联网下载 FontAwesome Free 7.3.0 的原始 CSS 和字体，缓存在 `tools/.previews/fa-subset/`（本地忽略）。
 
 ## 前端脚本打包
 

@@ -46,5 +46,5 @@
 
 {{ with resources.Get "css/custom.css" }}
   {{ $custom := . | css.Build (merge $options (dict "targetPath" "css/custom.css")) }}
-  {{ partial "style-link.html" (dict "asset" $custom "custom" true) }}
+  <style data-solitude-custom-style>{{ $custom.Content | safeCSS }}</style>
 {{ end }}
