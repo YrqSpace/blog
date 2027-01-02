@@ -17,6 +17,9 @@ markup:
 outputs:
   home: [HTML, RSS, Search, Links]
 
+pagination:
+  pagerSize: 8
+
 menus:
   main:
     - name: 首页
