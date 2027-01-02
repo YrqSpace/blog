@@ -34,40 +34,49 @@
       return p.name || "远方";
     }
 
+    var provinceMap = {
+      "Beijing": "北京", "Shanghai": "上海", "Tianjin": "天津", "Chongqing": "重庆",
+      "Jiangxi": "江西", "Guangdong": "广东", "Zhejiang": "浙江", "Jiangsu": "江苏",
+      "Fujian": "福建", "Sichuan": "四川", "Shandong": "山东", "Henan": "河南",
+      "Hubei": "湖北", "Hunan": "湖南", "Hebei": "河北", "Shaanxi": "陕西",
+      "Anhui": "安徽", "Liaoning": "辽宁", "Guangxi": "广西", "Yunnan": "云南",
+      "Guizhou": "贵州", "Shanxi": "山西", "Jilin": "吉林", "Heilongjiang": "黑龙江",
+      "Hainan": "海南", "Gansu": "甘肃", "Qinghai": "青海", "Ningxia": "宁夏",
+      "Xinjiang": "新疆", "Tibet": "西藏", "Inner Mongolia": "内蒙古"
+    };
     var apis = [
       function () {
-        return fetch("https://api.ipapi.is/")
+        return fetch("https://ipinfo.io/json")
           .then(function (r) { return r.json(); })
           .then(function (d) {
-            if (d.error || !d.ip) throw 0;
-            var c = (d.country || "").toLowerCase();
-            if (c === "hong kong" || c === "hong kong sar") return norm({ code: "HK" });
-            if (c === "macao" || c === "macau") return norm({ code: "MO" });
-            if (c === "taiwan") return norm({ code: "TW" });
-            var map = {
-              "Beijing": "北京", "Shanghai": "上海", "Tianjin": "天津", "Chongqing": "重庆",
-              "Jiangxi": "江西", "Guangdong": "广东", "Zhejiang": "浙江", "Jiangsu": "江苏",
-              "Fujian": "福建", "Sichuan": "四川", "Shandong": "山东", "Henan": "河南",
-              "Hubei": "湖北", "Hunan": "湖南", "Hebei": "河北", "Shaanxi": "陕西",
-              "Anhui": "安徽", "Liaoning": "辽宁", "Guangxi": "广西", "Yunnan": "云南",
-              "Guizhou": "贵州", "Shanxi": "山西", "Jilin": "吉林", "Heilongjiang": "黑龙江",
-              "Hainan": "海南", "Gansu": "甘肃", "Qinghai": "青海", "Ningxia": "宁夏",
-              "Xinjiang": "新疆", "Tibet": "西藏", "Inner Mongolia": "内蒙古"
-            };
+            if (!d.ip || !d.country) throw 0;
+            var code = (d.country_code || d.country || "").toUpperCase();
+            if (code === "HK") return norm({ code: "HK" });
+            if (code === "MO") return norm({ code: "MO" });
+            if (code === "TW") return norm({ code: "TW" });
             return norm({
-              code: c === "china" ? "CN" : (d.country_code || ""),
-              name: d.country,
-              region: map[d.region] || d.region || "",
-              city: map[d.city] || d.city || ""
+              code: code,
+              name: d.country_name || d.country,
+              region: provinceMap[d.region] || d.region || "",
+              city: provinceMap[d.city] || d.city || ""
             });
           });
       },
       function () {
-        return fetch("https://ipapi.co/json/")
+        return fetch("https://get.geojs.io/v1/ip/geo.json")
           .then(function (r) { return r.json(); })
           .then(function (d) {
-            if (d.error) throw 0;
-            return norm({ code: d.country_code, name: d.country_name, region: d.region, city: d.city });
+            if (!d.country_code) throw 0;
+            var code = d.country_code.toUpperCase();
+            if (code === "HK") return norm({ code: "HK" });
+            if (code === "MO") return norm({ code: "MO" });
+            if (code === "TW") return norm({ code: "TW" });
+            return norm({
+              code: code,
+              name: d.country,
+              region: provinceMap[d.region] || d.region || "",
+              city: provinceMap[d.city] || d.city || ""
+            });
           });
       }
     ];
