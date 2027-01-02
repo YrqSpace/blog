@@ -2,9 +2,13 @@
   <div class="menus_items">
     {{ range site.Menus.main }}
       <div class="menus_item">
-        <a class="site-page"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }} href="{{ if .HasChildren }}javascript:void(0);{{ else }}{{ .URL | relLangURL }}{{ end }}"{{ if and (not .HasChildren) .Params.newTab }} target="_blank" rel="noopener"{{ end }}>
-          {{ with .Params.icon }}<i class="solitude {{ . }}"></i>{{ end }}<span>{{ .Name }}</span>
-        </a>
+        {{ if .HasChildren }}
+          <button type="button" class="site-page">{{ with .Params.icon }}<i class="solitude {{ . }}"></i>{{ end }}<span>{{ .Name }}</span></button>
+        {{ else }}
+          <a class="site-page"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }} href="{{ .URL | relLangURL }}"{{ if .Params.newTab }} target="_blank" rel="noopener"{{ end }}>
+            {{ with .Params.icon }}<i class="solitude {{ . }}"></i>{{ end }}<span>{{ .Name }}</span>
+          </a>
+        {{ end }}
         {{ if .HasChildren }}
           <ul class="menus_item_child">
             {{ range .Children }}<li><a class="site-page child"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }} href="{{ if .Params.action }}javascript:void(0);{{ else }}{{ .URL | relLangURL }}{{ end }}"{{ with .Params.action }} data-solitude-action="{{ . }}" data-solitude-prevent="true"{{ end }}{{ if and (not .Params.action) .Params.newTab }} target="_blank" rel="noopener"{{ end }}>{{ with .Params.icon }}<i class="solitude {{ . }}"></i>{{ end }}<span>{{ .Name }}</span></a></li>{{ end }}

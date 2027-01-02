@@ -942,7 +942,7 @@ body[data-type=music]:has(#Music-bg.show) #page-header:not(.nav-fixed) #nav :whe
   color: var(--efu-white);
 }
 
-body[data-type=music] #page-header #nav #nav-right .nav-button a.console_switchbutton label i {
+body[data-type=music] #page-header #nav #nav-right .nav-button .console_switchbutton .console_switchbutton-label i {
   background: currentColor;
 }
 
