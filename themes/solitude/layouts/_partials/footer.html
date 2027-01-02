@@ -13,7 +13,7 @@
     {{ end }}
     {{ with $info.author }}
       <button class="footer_mini_logo nolazyload" id="footer_mini_logo" type="button" data-solitude-action="toTop" title="{{ i18n "backTop" }}" aria-label="{{ i18n "backTop" }}">
-        <img src="{{ . | relURL }}" alt="" aria-hidden="true">
+        <img src="{{ . | relURL }}" alt="" aria-hidden="true" width="50" height="50">
       </button>
     {{ end }}
     {{ range $info.right }}

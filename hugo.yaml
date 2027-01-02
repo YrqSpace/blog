@@ -110,7 +110,7 @@ params:
     aside:
       my_card:
         author:
-          img: /img/avatar.jpg
+          img: /img/avatar.webp
         description: 记录折腾博客的日常
         content: "欢迎来到我的博客<br>公告:<br>本站已进行重构,交互逻辑可能有所变化,请访客适应一下,蟹蟹."
         state:
@@ -144,6 +144,8 @@ params:
       body:
         - '<script defer src="/js/music-playlist.js?v=2"></script>'
       head:
+        - '<link rel="preconnect" href="https://api.tink.kz.ci" crossorigin>'
+        - '<link rel="dns-prefetch" href="https://api.ipapi.is">'
         - '<script defer src="/js/topbar.min.js?v=1"></script>'
         - '<script defer src="/js/topbar-init.js?v=2"></script>'
         - '<script defer src="/js/welcome.js?v=1"></script>'
